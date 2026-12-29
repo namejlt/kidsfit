@@ -1,10 +1,12 @@
 # KidsFit 小勇士 - 服务端编译安装文档
 
+> **历史原型说明（2026-12-29）：** 本指南对应仓库中的旧 Go 后端，**不包含在当前 Android P0 应用运行链路中**。其中的 AI/OCR 部分为固定模拟或实验实现；示例环境变量仅作开发演示，请勿在生产使用弱口令。当前构建与发布请以 [应用构建指南](./APP-BUILD-GUIDE.md) 和 [README](../README.md) 为准。
+
 ## 1. 环境要求
 
 | 工具 | 最低版本 | 说明 |
 |------|---------|------|
-| Go | 1.21+ | 推荐 1.22+ |
+| Go | 1.26.3+ | 按当前 `go.mod` 要求；本次旧后端验证使用 Go 1.27.5 |
 | PostgreSQL | 14+ | 推荐 16+ |
 | Redis | 7.0+ | 推荐 7.2+ |
 | golang-migrate | 4.x | 数据库迁移工具 |
@@ -221,9 +223,9 @@ log:
 ```bash
 export KIDSFIT_SERVER_PORT=8001
 export KIDSFIT_DATABASE_HOST=db.internal
-export KIDSFIT_DATABASE_PASSWORD=prod_password
+export KIDSFIT_DATABASE_PASSWORD='<从密码管理器注入>'
 export KIDSFIT_REDIS_ADDR=redis.internal:6379
-export KITSFIT_JWT_SECRET=production_secret_key
+export KIDSFIT_JWT_SECRET='<从密码管理器注入的随机密钥>'
 ```
 
 ## 5. 编译构建

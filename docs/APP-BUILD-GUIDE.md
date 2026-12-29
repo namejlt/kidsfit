@@ -1,328 +1,112 @@
-# KidsFit 小勇士 - App客户端编译安装文档
+# 应用构建指南
 
-## 1. 环境要求
+适用于 `kidsfit_app/` 的 P0 本地优先客户端（`v0.1.0-alpha.1`）。本指南替换了早期网络/AI 原型的构建说明；当前客户端不依赖旧 Go 后端、ML Kit、摄像头或 `google-services.json`。
 
-| 工具 | 最低版本 | 说明 |
-|------|---------|------|
-| Flutter SDK | 3.0.0+ | 推荐 3.22+，含 Dart SDK |
-| Android Studio | 2023.1+ | 或仅安装 Android SDK |
-| Android SDK | API 26+ | compileSdk / targetSdk 34 |
-| JDK | 11+ | 推荐 17 |
-| Xcode | 15.0+ | 仅 iOS 构建需要 |
-| macOS | 13.0+ | 开发环境 |
+## 1. 已验证环境
 
-## 2. 安装 Flutter SDK
+| 工具 | 本次验证版本 | 说明 |
+|---|---|---|
+| Flutter | 3.50.4 | 客户端使用 `material_ui` / `cupertino_ui` 1.x |
+| Dart | 3.14.4 | `pubspec.yaml` SDK 约束为 `^3.10.0`；仅 3.14.4 实跑验证 |
+| JDK | 21（Temurin） | Gradle/Android 构建 |
+| Android SDK | Platform 35/36 | 实际 APK：`minSdk 24` / `targetSdk 36` |
+| Android NDK | 28.2.13676358 | 原生插件构建 |
+| CMake | 3.22.1 | 原生插件构建 |
+| Go | 1.27.5 | 仅旧后端原型；`go.mod` 指令为 1.26.3 |
 
-### 2.1 macOS（Homebrew）
+需要在 PATH 中有 `flutter`、`dart`、`adb`；Android 构建还需要 `ANDROID_HOME` 或 `ANDROID_SDK_ROOT` 及已接受的 SDK 许可。iOS 构建本次**未验证**，Windows 不能构建 iOS。
 
-```bash
-brew install flutter
-flutter --version
-flutter doctor
-```
+## 2. 获取代码与依赖
 
-### 2.2 macOS（手动安装）
-
-```bash
-# 下载最新稳定版
-curl -O https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.22.0-stable.zip
-
-# 解压到指定目录
-unzip flutter_macos_3.22.0-stable.zip -d ~/development
-
-# 添加到 PATH
-echo 'export PATH="$PATH:$HOME/development/flutter/bin"' >> ~/.zshrc
-source ~/.zshrc
-
-# 验证
-flutter --version
-```
-
-### 2.3 配置 Flutter 国内镜像（加速下载）
-
-```bash
-# 编辑 ~/.zshrc，添加以下内容
-export PUB_HOSTED_URL=https://pub.flutter-io.cn
-export FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn
-source ~/.zshrc
-```
-
-## 3. 配置 Android SDK
-
-### 3.1 安装 Android Studio
-
-从 [Android Developer](https://developer.android.com/studio) 下载安装。
-
-### 3.2 安装必要 SDK 组件
-
-打开 Android Studio → Settings → SDK Manager：
-
-- SDK Platforms：勾选 Android 14 (API 34)
-- SDK Tools：勾选 Android SDK Build-Tools 34、Android SDK Command-line Tools、Android SDK Platform-Tools
-
-### 3.3 接受 Android 许可
-
-```bash
-flutter doctor --android-licenses
-# 逐个输入 y 接受
-```
-
-### 3.4 配置环境变量
-
-```bash
-echo 'export ANDROID_HOME=$HOME/Library/Android/sdk' >> ~/.zshrc
-echo 'export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools' >> ~/.zshrc
-source ~/.zshrc
-```
-
-## 4. 项目配置
-
-### 4.1 进入项目目录
-
-```bash
-cd kidsfit_app
-```
-
-### 4.2 获取依赖
-
-```bash
+```powershell
+git clone https://github.com/namejlt/kidsfit.git
+cd kidsfit\kidsfit_app
 flutter pub get
 ```
 
-### 4.3 生成代码（如使用 json_serializable）
+仅构建旧 Go 后端时另需安装 Go 及对应依赖；它不是 Flutter 客户端的构建前置。
 
-```bash
-flutter pub run build_runner build --delete-conflicting-outputs
+## 3. 检查、测试与构建
+
+```powershell
+flutter analyze --no-pub
+flutter test --no-pub --timeout 90s
+dart format --output=none --set-exit-if-changed lib test
+flutter build apk --debug --no-pub
+flutter build apk --release --no-pub
 ```
 
-### 4.4 配置 API 地址
+验证输出（2026-12-29）：
 
-编辑 `lib/core/constants/app_constants.dart`：
+- `flutter analyze --no-pub`：`No issues found!`，退出码 0。
+- `flutter test --no-pub --timeout 90s`：`+10: All tests passed!`。
+- `dart format --output=none --set-exit-if-changed lib test`：28 个文件，0 个需要修改。
+- APK 位于 `build/app/outputs/flutter-apk/`。
 
-```dart
-/// Android 模拟器访问本机
-static const String apiBaseUrl = 'http://10.0.2.2:8001';
+### Windows 注意事项
 
-/// iOS 模拟器访问本机
-static const String apiBaseUrlIOS = 'http://localhost:8001';
+- **Gradle daemon UDP 绑定冲突**：本机偶尔出现 `Unable to start the Gradle daemon` / UDP 端口绑定错误。可先在本 PowerShell 会话设置：
 
-/// 真机访问（替换为服务端实际IP）
-/// static const String apiBaseUrl = 'http://192.168.1.100:8001';
+  ```powershell
+  $env:GRADLE_OPTS = '-Dorg.gradle.daemon=false'
+  ```
+
+  然后重试；这不是 DSH 沙箱或应用代码错误。
+- **测试数据库**：`pubspec.yaml` 的 `hooks` 将 `sqlite3` 指向系统库；Windows 使用 `winsqlite3.dll`，避免测试构建时下载二进制。Android/iOS 则通过 `sqflite` 使用平台数据库。不要把测试用的 `sqflite_common_ffi` 当作移动端运行时数据库。
+- **Kotlin 增量缓存**：`android/gradle.properties` 已有 `kotlin.incremental=false`，用于绕过本机 release 插件增量缓存关闭失败；会让原生插件编译更慢，不是通用性能优化。
+- 不要把个人路径、keystore、`key.properties`、`local.properties`、日志或真实儿童数据提交到 git。
+
+## 4. 两种 APK 的区别
+
+| 构建 | 大小（本次实测） | 签名 | 权限与用途 |
+|---|---:|---|---|
+| `app-release.apk` | 54,610,916 bytes | `CN=Android Debug` | 清单无 `INTERNET`/相机权限；用于本地预览验证，不能当作生产签名包 |
+| `app-debug.apk` | 192,984,521 bytes | Android Debug | Flutter 调试模板带 `INTERNET` 权限，仅用于开发调试 |
+
+本次 release 预览包 SHA256：
+
+```text
+CDA58BA6E7ED17FA6E931860B7D811C5A999F2EEF217022E8048E90B56EF505F
 ```
 
-### 4.5 配置 Android 签名
+应用元数据：包名 `com.kidsfit.kidsfit`，版本 `0.1.0+1`，标签“路小动”，ABI 为 `arm64-v8a` / `armeabi-v7a` / `x86_64`。清单包含 `allowBackup=false`、`fullBackupContent=false`、`usesCleartextTraffic=false`。
 
-#### Debug 签名（默认）
+> 当前 `android/app/build.gradle.kts` 的 release 构建使用 `signingConfig = signingConfigs.getByName("debug")`。在正式分发前必须替换为自己控制的私有 keystore；不要把密钥密码写进仓库。
 
-项目默认使用 debug 签名，无需额外配置。
+## 5. 安装到设备
 
-#### Release 签名
-
-1. 创建签名密钥：
-
-```bash
-keytool -genkey -v -keystore ~/kidsfit-release.jks \
-  -keyalg RSA -keysize 2048 -validity 10000 \
-  -alias kidsfit
+```powershell
+adb devices -l
+adb install -r build\app\outputs\flutter-apk\app-release.apk
 ```
 
-2. 创建 `android/key.properties`：
+也可以把 APK 拷贝到设备手动安装。若设备提示“未知来源”或签名冲突，请确认来源可信、先卸载同包名的旧测试包。安装后首次打开需由监护人阅读并同意儿童隐私/监护同意，再设置 4 位家长 PIN。
 
-```properties
-storePassword=你的密钥库密码
-keyPassword=你的密钥密码
-keyAlias=kidsfit
-storeFile=/Users/你的用户名/kidsfit-release.jks
+本次环境没有连接设备或模拟器，因此安装、触控、文件选择器原生弹窗与无障碍流程**尚未实测**。
+
+## 6. 正式签名与分发
+
+1. 生成自己的 keystore，并保存在仓库之外；不要提交 `*.jks` / `*.keystore` 或 `android/key.properties`。
+2. 按 [Flutter 官方 Android 签名文档](https://docs.flutter.dev/deployment/android#signing-the-app) 修改 `android/app/build.gradle.kts` 的 release 签名配置，确认 `flutter build apk --release` 或 `flutter build appbundle --release` 使用正式签名。
+3. 使用 `apksigner verify --print-certs` 核对证书不再是 `Android Debug`。
+4. 确认正式包中的权限、版本号、第三方许可清单与发布说明；把 `LICENSE`、`NOTICE`、`THIRD_PARTY_NOTICES.md` 随分发提供，或在应用内提供完整许可页。
+5. 上架前完成真机安装/交互/无障碍、儿童内容专业审核与隐私评估；当前项目没有上架任何应用商店。
+
+## 7. 旧 Go 后端（原型，不是客户端依赖）
+
+```powershell
+cd ..\kidsfit-backend
+go test ./...
+go vet ./...
+go build ./...
 ```
 
-3. 修改 `android/app/build.gradle` 中的签名配置（替换 `signingConfigs.debug`）。
+本机 `go test ./...`、`go vet ./...` 退出 0；多数包没有测试文件，且客户端不调用此服务，因此这不代表完整后端或端到端验证。`internal/infrastructure/ai` 与 `ocr` 中部分实现是固定模拟值，不得作为真实 AI/医疗能力对外。部署与历史环境线索见[旧后端构建指南](SERVER-BUILD-GUIDE.md)，不要把其中的示例密码和密钥用于真实环境。
 
-## 5. 编译构建
+## 8. 产物与许可
 
-### 5.1 检查环境
+- 预览发布说明：[RELEASE-NOTES-v0.1.0-alpha.1.md](RELEASE-NOTES-v0.1.0-alpha.1.md)
+- 开源与第三方依赖：[OPEN-SOURCE.md](OPEN-SOURCE.md)、[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
+- 根许可：[LICENSE](../LICENSE)、归属声明 [NOTICE](../NOTICE)
 
-```bash
-flutter doctor -v
-```
-
-确保以下项全部通过：
-- Flutter
-- Android toolchain
-- Android Studio
-
-### 5.2 构建 Debug APK
-
-```bash
-flutter build apk --debug
-```
-
-输出位置：`build/app/outputs/flutter-apk/app-debug.apk`
-
-### 5.3 构建 Release APK
-
-```bash
-flutter build apk --release
-```
-
-输出位置：`build/app/outputs/flutter-apk/app-release.apk`
-
-### 5.4 构建 App Bundle（Google Play 发布）
-
-```bash
-flutter build appbundle --release
-```
-
-输出位置：`build/app/outputs/bundle/release/app-release.aab`
-
-### 5.5 构建 iOS（仅 macOS）
-
-```bash
-flutter build ios --release
-```
-
-## 6. 安装运行
-
-### 6.1 使用模拟器
-
-```bash
-# 列出可用模拟器
-flutter emulators
-
-# 启动 Android 模拟器
-flutter emulators --launch <emulator_id>
-
-# 运行应用
-flutter run
-```
-
-### 6.2 使用真机
-
-1. 手机开启 **开发者模式** 和 **USB 调试**
-2. USB 连接电脑
-3. 确认设备已识别：
-
-```bash
-flutter devices
-```
-
-4. 安装运行：
-
-```bash
-flutter run --release
-```
-
-### 6.3 手动安装 APK
-
-将构建好的 APK 文件传输到手机：
-
-```bash
-# 通过 adb 安装
-adb install build/app/outputs/flutter-apk/app-release.apk
-
-# 或直接将 APK 文件拷贝到手机，点击安装
-```
-
-## 7. 项目结构
-
-```
-kidsfit_app/
-├── android/                     # Android 平台配置
-│   ├── app/
-│   │   ├── build.gradle         # 应用级构建配置
-│   │   └── src/main/AndroidManifest.xml  # 权限声明
-│   ├── build.gradle             # 项目级构建配置（含阿里云镜像）
-│   └── settings.gradle
-├── ios/                         # iOS 平台配置
-├── lib/
-│   ├── main.dart                # 应用入口
-│   ├── app.dart                 # App 根组件
-│   ├── core/
-│   │   ├── constants/           # 常量（API地址、颜色、尺寸、字符串）
-│   │   ├── network/             # 网络层（Dio封装、JWT拦截器、统一响应）
-│   │   └── theme/               # 主题配置
-│   ├── data/
-│   │   └── datasources/         # 远程数据源（4个API调用层）
-│   ├── domain/
-│   │   └── entities/            # 领域实体（User/ExerciseRecord/VisionRecord/Reward）
-│   ├── presentation/
-│   │   ├── providers/           # Riverpod 状态管理（4个Provider）
-│   │   └── screens/             # UI 页面（儿童端/家长端/认证/视力）
-│   └── services/                # 服务层（ML Kit/存储/运动控制器）
-├── assets/                      # 静态资源
-├── pubspec.yaml                 # 依赖配置
-└── analysis_options.yaml        # 代码规范
-```
-
-## 8. 核心依赖说明
-
-| 依赖 | 版本 | 用途 |
-|------|------|------|
-| flutter_riverpod | ^2.4.9 | 状态管理 |
-| dio | ^5.3.3 | HTTP 网络请求 |
-| google_mlkit_pose_detection | ^0.11.0 | AI 骨骼检测 |
-| camera | ^0.10.5+9 | 摄像头控制 |
-| hive + hive_flutter | ^2.2.3 | 本地离线存储 |
-| go_router | ^13.0.1 | 路由导航 |
-| fl_chart | ^0.65.0 | 数据图表 |
-| geolocator | ^10.1.0 | GPS 定位（户外时间） |
-| permission_handler | ^11.1.0 | 权限管理 |
-
-## 9. 常见问题
-
-### 9.1 Flutter 命令找不到
-
-```bash
-which flutter
-# 如果为空，检查 PATH 配置
-echo $PATH | grep flutter
-```
-
-### 9.2 Gradle 下载慢
-
-项目已配置阿里云镜像（`android/build.gradle`）：
-
-```groovy
-maven { url 'https://maven.aliyun.com/repository/google' }
-maven { url 'https://maven.aliyun.com/repository/central' }
-maven { url 'https://maven.aliyun.com/repository/public' }
-```
-
-### 9.3 依赖下载失败
-
-```bash
-# 清理缓存
-flutter pub cache clean
-flutter clean
-flutter pub get
-```
-
-### 9.4 Android 许可未接受
-
-```bash
-flutter doctor --android-licenses
-```
-
-### 9.5 构建失败：minSdkVersion 冲突
-
-确保 `android/app/build.gradle` 中 `minSdkVersion 26`。
-
-### 9.6 ML Kit 模型下载
-
-首次运行骨骼检测时，Google ML Kit 会自动下载模型文件。确保网络通畅。
-
-### 9.7 真机无法连接后端
-
-- 确保手机和服务端在同一局域网
-- 修改 `app_constants.dart` 中的 `apiBaseUrl` 为服务端实际 IP
-- 检查防火墙设置
-
-## 10. 性能指标
-
-| 指标 | 目标值 |
-|------|--------|
-| 冷启动时间 | < 3秒 |
-| 页面切换 | < 300ms |
-| AI骨骼识别延迟 | < 200ms |
-| 运行时内存峰值 | < 300MB |
-| 安装包大小 | < 150MB |
-| 崩溃率 | < 0.1% |
+如构建或发布流程有变更，请同步更新本指南和发布说明中的版本、大小、SHA256 与验证边界。

@@ -145,7 +145,7 @@
 - **内容 schema：** 复用活动库字段（id/version/status/ageBands/fmsTags/coordinationTargets/equipment/spaceMeters/soundLevel/steps/regress/progress/safety/evidenceLabel/sourceRefs/reviewer/reviewDate/nextReview/materialsLicense/mediaLicense）。本地包和云端下发使用同一版本化 schema 与测试样例。
 - **错误与降级：** 网络/后端不可用回退本地；相机不可用回退无相机；同步失败指数退避并让用户看到状态，不阻塞孩子继续运动。错误文案不责备儿童。
 - **可测试性：** 领域规则与同步合并算法用确定性测试；服务端迁移在空库与带数据升级两种情况下验证；Flutter/Pub 锁定与测试进入 CI，但不得在没有工具链时伪造通过。
-- **依赖治理：** 新依赖需记录用途、版本、许可证与维护活跃度；Serverpod/离线同步/认证模块每次升级重跑许可与关键回归。根目录虽有 Apache-2.0 文本，著作权人和项目授权边界仍待权利人确认；上游 Serverpod 声明 BSD-3-Clause，采用时仍须按实际依赖树履行其声明，这不等于本项目的内容和资产许可已经确定。
+- **依赖治理：** 新依赖需记录用途、版本、许可证与维护活跃度；Serverpod/离线同步/认证模块每次升级重跑许可与关键回归。2026-12-29 起，本项目原创代码、文档与活动文案由版权方按 Apache-2.0 发布，第三方依赖保留各自许可（见 `NOTICE` 与 `THIRD_PARTY_NOTICES.md`）；名称/标识不随 Apache-2.0 授予商标权。上游 Serverpod 声明 BSD-3-Clause，未来采用时仍须按实际依赖树履行其声明。
 
 ## 6. 安全、隐私与运维
 

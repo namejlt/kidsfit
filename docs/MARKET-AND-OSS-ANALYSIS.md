@@ -2,13 +2,14 @@
 
 > 调研/核验日期：2026-12-29　适用范围：产品定位、开源选型与需求决策  
 > 配套文档：[产品与功能需求 v2.1](./PRD-v2.md)、[技术架构与移动全栈选型 v2.0](./TECH-DESIGN-v2.md)、[现状审计与实施路线](./IMPLEMENTATION-ROADMAP.md)
+> 状态说明：技术候选与开源项目调研保留为后续研究依据；**当前 P0 客户端已切换为纯本地、无摄像头方案，不包含 ML Kit 或相机姿态分析**。项目当前许可与发布状态见 [开源说明](./OPEN-SOURCE.md)。
 
 ## 1. 摘要
 
 1. **市场空位不在“又一个 AI 健身 App”，而在“儿童愿意每天玩、家长容易陪、默认不采集影像、开源可审计”的运动游戏。** 商业产品已经很会做内容与游戏化；开源生态已有成熟的姿态估计和训练框架；把两者拼成儿童产品不是难点，难的是年龄适配、儿童安全、隐私和可持续激励。
 2. **最值得做的首发能力是无摄像头的快乐运动闭环。** 摄像头姿态估计只作为设备端、可关闭、低置信度会停的增强。它既降低门槛，也避免重蹈当前项目“UI 很多、真实 AI 链路没有跑通”的覆辙。
 3. **护眼定位是行为支持，不是医疗。** 增加户外机会可能降低儿童近视发生（Cochrane 2024 低到中等确定性）；对已近视的进展和视力本身效果证据不足。20-20-20 规则顶多是舒适休息口令，不是已证实的治疗方法。
-4. **开源选型：** 产品层和内容层应开放；底层优先 OSI 许可。MediaPipe、LiteRT、MMPose 仓库为 Apache-2.0，适合作为设备端/研发主线候选；Ultralytics 为 AGPL-3.0，不适合在未评估合规成本时直接纳入闭源发行核心；OpenPose 没有 GitHub 标准 SPDX 标识，商业使用条款须另核。当前使用的 ML Kit 封装方便，但底层 SDK 并非开源项目，不能称为完整开源方案。
+4. **开源选型：** 产品层和内容层应开放；底层优先 OSI 许可。MediaPipe、LiteRT、MMPose 仓库为 Apache-2.0，适合作为设备端/研发主线候选；Ultralytics 为 AGPL-3.0，不适合在未评估合规成本时直接纳入闭源发行核心；OpenPose 没有 GitHub 标准 SPDX 标识，商业使用条款须另核。早期原型使用的 ML Kit 封装方便，但底层 SDK 并非开源项目，不能称为完整开源方案。
 5. **不要用一代产品声称改善近视、提升协调性、替代体测或医疗诊断。** 这些目标可以写进长期研究议程，不能写成当前功能承诺或营销指标。
 6. **移动端全栈的结论：** 首发保持离线优先；若团队自建云后端，优先验证 **Flutter + Serverpod（Dart 服务端）+ PostgreSQL 的模块化单体**，因为它最贴合现有 Flutter 资产和小团队单一语言。现有 Go 五服务先冻结、不扩编；以一个有边界的试验决定迁移或退回 Go 单进程单体。完整权重、数据边界与迁移门槛见[技术架构 v2](./TECH-DESIGN-v2.md)。
 
@@ -78,7 +79,7 @@
 | Ultralytics（YOLO pose 等） | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | AGPL-3.0 | 通用多任务视觉与姿态模型 | AGPL 有源代码回馈/分发义务；若考虑闭源或应用商店许可，需要法务评估商业授权，勿作默认“免费随便用” |
 | OpenPose | [CMU-Perceptual-Computing-Lab/openpose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) | GitHub 未给标准 SPDX（NOASSERTION） | 研究原型、多人关键点 | 使用条件需从原仓库/作者确认，尤其商业分发；计算/部署成本视平台而定，不建议作为 P0 依赖 |
 | Google ML Kit Pose Detection 及当前 Flutter 封装 | [pub.dev 包](https://pub.dev/packages/google_mlkit_pose_detection) | 封装包有自身开源许可；底层 ML Kit SDK 不是开源项目 | 当前仓库已引入，作为 Android/iOS 快速桥接/临时验证可行 | **不等于开源优先终态**；需遵守 Google 条款/可用性/模型分发要求；必须与开源适配器隔离，且在儿童数据上验证 |
-| 项目自有 Flutter/Go 代码与内容 | 本仓库 | 根 `LICENSE` 是 Apache License 2.0 全文（未填版权人/年份），但旧 README 写“仅供学习交流”，二者冲突；内容/模型许可未定 | 产品规则、FMS 内容、家长报告等 | 先由版权权利人确认代码是否采用 Apache-2.0、内容用何许可，再统一 README/NOTICE/第三方声明。**在确认前不应把项目称为合规开源产品**；本轮不改 LICENSE |
+| 项目自有 Flutter/Go 代码与内容 | 本仓库 | **2026-12-29 已统一**：根 `LICENSE` 为 Apache License 2.0（Copyright 2026 贾龙天/namejlt），`NOTICE`、README、CHANGELOG、贡献指南与第三方声明已补齐；项目原创活动文案同许可，名称/标识不随许可授予商标权 | 产品规则、FMS 内容、家长报告等 | 已完成开源整理并用于 `v0.1.0-alpha.1` 预览发布。后续新增依赖、素材或模型时继续更新 [第三方依赖声明](../THIRD_PARTY_NOTICES.md)；正式分发前仍需复核传递依赖并补应用内许可页 |
 
 ### 5.1 推荐的技术路线（不是现在就全面换引擎）
 
