@@ -1,0 +1,1475 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026-12-29.1",
+  "reviewStatus": "owner_approved",
+  "reviewer": "项目负责人（用户确认，非临床审查）",
+  "reviewDate": "2026-12-29",
+  "validUntil": "2027-12-28",
+  "note": "运动建议不能替代医疗评估或治疗。本数据由项目负责人确认，但不是临床审查；各项来源引用是通用证据或设计依据锚点，不代表该游戏的特异性效果或个体效果保证。请按孩子当天状态选择活动，特殊健康状况请先咨询专业人员。",
+  "activities": [
+    {
+      "id": "KF-CO-01",
+      "version": 1,
+      "status": "reviewed",
+      "title": "红绿灯小司机",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "traffic_light",
+      "primaryCoordination": "C6",
+      "secondaryCoordination": [
+        "C5"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "小沙锤（可选）"
+      ],
+      "equipmentAlternative": "不需要替代：小沙锤是可选项，没有它也可直接听语言口令玩。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 3,
+      "soundLevel": "有语言口令",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人说“绿灯，走一走”时孩子在 3×3 米内慢走；说“红灯”立刻停住像小雕像，再换下一轮",
+      "steps": [
+        "听成人说“绿灯，走一走”，你在 3×3 米内慢慢走。",
+        "听到“红灯”，你立刻停住，像小雕像一样。",
+        "停稳后，再听口令换下一轮。"
+      ],
+      "lowerStep": "牵手走、只认一两个信号",
+      "progressStep": "加“黄灯慢慢踏步”或换拍手/响铃信号",
+      "safety": "只走不跑；清空尖角家具；信号别太快，孩子停不稳时允许多迈半步停稳",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "反应转换训练的研究有限，本游戏为经验性设计",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "docs/COORDINATION-ACTIVITY-LIBRARY.md §2、§7（C6 反应与动作转换缺少直接研究；经验性设计）"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-02",
+      "version": 1,
+      "status": "reviewed",
+      "title": "影子动物走",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "pets",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "防滑爬行垫（可选）"
+      ],
+      "equipmentAlternative": "不需要替代：防滑爬行垫是可选项，没有它也可在平整防滑地面玩；低龄爬行距离要短，膝/腕不适就换站姿。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 4,
+      "soundLevel": "较活跃",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人示范 3–4 步不同“动物走”：企鹅左右摇走、小鸭蹲低走、小手小脚爬；孩子选一个跟做",
+      "steps": [
+        "先看成人示范 3–4 步不同的“动物走”：企鹅左右摇走、小鸭蹲低走、小手小脚爬。",
+        "你选一个动物走，跟着做。"
+      ],
+      "lowerStep": "原地模仿手臂和脚步",
+      "progressStep": "连做两段动物走，再加入一个简单方向",
+      "safety": "手腕以自然不痛为准；低龄爬行距离要短，不要求膝盖离地；地面防滑，膝/腕不适就换站姿",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-03",
+      "version": 1,
+      "status": "reviewed",
+      "title": "窄窄平衡线",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "linear_scale",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C4"
+      ],
+      "fmsTags": [
+        "稳定",
+        "移动"
+      ],
+      "equipment": [
+        "美纹纸或软绳"
+      ],
+      "equipmentAlternative": "缺少美纹纸和软绳（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；两者有其一即可布置路线，不要用尖锐、湿滑或会绊倒的物品代替。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": null,
+      "widthMeters": null,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "地面贴一条胶带或摆软绳，孩子沿“窄路”走，手臂可张开；到终点停两秒再转身",
+      "steps": [
+        "在地面贴一条胶带或摆好一条软绳，作为“窄路”。",
+        "你沿着“窄路”走，手臂可以张开。",
+        "走到终点，停两秒，再转身。"
+      ],
+      "lowerStep": "加宽路线或牵一只手",
+      "progressStep": "仍在地面走，加“停稳后原地踏步”或换另一只脚起步",
+      "safety": "只贴地、不架空；成人近身看护；不穿袜子在光滑砖上；不强迫张开手臂或保持标准姿势",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-04",
+      "version": 1,
+      "status": "reviewed",
+      "title": "软球滚一滚",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "sports_volleyball",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "操控"
+      ],
+      "equipment": [
+        "直径足够大的软球（不可吞入）"
+      ],
+      "equipmentAlternative": "缺少直径足够大的软球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球、可吞入的小球或气球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人与孩子相隔 1.5–2 米面对面坐或跪，用双手把大软球推过地面，双手抱接滚回来的球",
+      "steps": [
+        "你和成人相隔 1.5–2 米，面对面坐好或跪好。",
+        "你用双手把大软球推过地面。",
+        "球滚回来时，你用双手抱接住。"
+      ],
+      "lowerStep": "更近、更大更软的球",
+      "progressStep": "换左右手轮流推，或让球滚过“球门”",
+      "safety": "只在地面滚，不对脸抛；软球不充气过硬；清理滚动路线，避免桌脚和易碎物",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": false,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-05",
+      "version": 1,
+      "status": "reviewed",
+      "title": "丝巾飘一飘",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "air",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [],
+      "fmsTags": [
+        "操控"
+      ],
+      "equipment": [
+        "无小零件的轻丝巾"
+      ],
+      "equipmentAlternative": "缺少大方、无小零件的轻丝巾时先跳过这个游戏，改玩不依赖器材的活动；不要用气球、易碎物或小件物品替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "把大方丝巾向上轻抛，孩子用双手接住；熟练后可加“拍一下手再接”",
+      "steps": [
+        "你把大方丝巾向上轻轻抛起。",
+        "你用双手接住落下来的丝巾。",
+        "熟练后，可以加“拍一下手再接”。"
+      ],
+      "lowerStep": "成人抛孩子接，或只用双手捧接",
+      "progressStep": "孩子自己轻抛、双手接；再加一次拍手",
+      "safety": "清空头顶风扇/吊灯/玻璃；不蒙脸、不放口鼻；不追跑到家具旁；不用气球替代",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-06",
+      "version": 1,
+      "status": "reviewed",
+      "title": "沙包进软筐",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "inbox",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [],
+      "fmsTags": [
+        "操控"
+      ],
+      "equipment": [
+        "软沙包",
+        "宽口软筐或收纳篮"
+      ],
+      "equipmentAlternative": "缺少软沙包和宽口软筐/收纳篮（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；不要用石头、硬球或易碎容器替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "站在 1–2 米线后用双手从下往上抛软沙包，投向宽口软筐或收纳篮",
+      "steps": [
+        "你站在 1–2 米线后，双手拿好软沙包。",
+        "你用双手从下往上抛软沙包，投向宽口软筐或收纳篮。"
+      ],
+      "lowerStep": "离筐更近、筐更大、由成人抱筐",
+      "progressStep": "左右手轮流投，或后退半步（仍然软抛）",
+      "safety": "只对地面上的筐投，不对人投；不用石头/硬球；清空投掷区；沙包不得令低龄儿童含咬",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-07",
+      "version": 1,
+      "status": "reviewed",
+      "title": "手印脚印小路",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "touch_app",
+      "primaryCoordination": "C7",
+      "secondaryCoordination": [
+        "C4",
+        "C1"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "手印/脚印大卡片",
+        "固定用胶带"
+      ],
+      "equipmentAlternative": "缺少手印/脚印大卡片和固定胶带（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；不要用未固定的卡片、湿滑或易碎物替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "地面摆 4–6 张手印/脚印卡，孩子按成人“踏一踏手印、踩一踩脚印”的提示走/爬到终点",
+      "steps": [
+        "地面摆好 4–6 张手印/脚印卡。",
+        "听成人提示“踏一踏手印、踩一踩脚印”。",
+        "你按提示走或爬到终点。"
+      ],
+      "lowerStep": "只走脚印、成人带路",
+      "progressStep": "看组合卡走 3–4 步，或左右交替放脚",
+      "safety": "卡纸必须贴牢防滑；不设置过深下蹲或手腕背屈；爬行距离要短，累了可直接站起或跳过",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "动作计划/问题解决类游戏的具体规则与迁移缺少直接验证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "docs/COORDINATION-ACTIVITY-LIBRARY.md §2、§7（动作计划/问题解决类游戏缺少直接验证；经验性设计）"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-08",
+      "version": 1,
+      "status": "reviewed",
+      "title": "鼓点走停",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "graphic_eq",
+      "primaryCoordination": "C5",
+      "secondaryCoordination": [
+        "C6"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "小手鼓（可选，可用拍手替代）"
+      ],
+      "equipmentAlternative": "不需要替代：没有小手鼓可用拍手；邻里敏感时改拍手或轻踏地。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 3,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人用手拍或小鼓打出慢节拍，孩子随拍子走；拍子停，孩子也停住并保持一下",
+      "steps": [
+        "成人用手拍或小鼓打出慢节拍。",
+        "你跟着拍子走。",
+        "拍子一停，你也停住并保持一下。"
+      ],
+      "lowerStep": "只做“开始/停”两次信号",
+      "progressStep": "每拍踏一步，四拍后停住",
+      "safety": "节拍慢且稳定，远离快速激烈音响；不把跟不上拍子叫“错”；邻里敏感时改拍手或轻踏地",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "有限证据/研究阶段",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "节奏同步、节拍与动作协调的训练有初步研究，但具体游戏规则和迁移仍未充分验证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "听觉节奏与动作同步研究（如 2024 年 DCD 风险儿童小样本研究）"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-09",
+      "version": 1,
+      "status": "reviewed",
+      "title": "小搬运工",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "local_shipping",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "软玩偶",
+        "坐垫（2 个）"
+      ],
+      "equipmentAlternative": "缺少软玩偶时，可按原表安全提示改用小毛巾，仍需双手抱住或托住；缺少坐垫时，可按降阶走直线、缩短距离，不做绕障。",
+      "skipReason": null,
+      "lengthMeters": null,
+      "widthMeters": null,
+      "soundLevel": "中等声音（轻踏）",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子用双手抱住/托住一个软玩偶，从起点走到 3–4 米外的垫子放下，路上轻轻绕过两个坐垫",
+      "steps": [
+        "你用双手抱住或托住一个软玩偶，站在起点。",
+        "你抱着软玩偶，轻轻绕过路上的两个坐垫。",
+        "你走到 3–4 米外的垫子旁，把软玩偶放下。"
+      ],
+      "lowerStep": "走直线、距离更短、成人陪走",
+      "progressStep": "小弯绕行或跨过一条贴地胶带",
+      "safety": "不搬重物、不举过头；清空地面；路线不经过楼梯/门槛；孩子不愿抱玩偶可换双手抱小毛巾",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-10",
+      "version": 1,
+      "status": "reviewed",
+      "title": "小手碰碰乐",
+      "ageBand": "3-5",
+      "estimatedMinutes": 4,
+      "icon": "pan_tool",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [],
+      "fmsTags": [
+        "稳定"
+      ],
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人慢慢指自己的身体部位说“右手碰左膝/左手碰肩膀”，孩子模仿；也可改成站着用手碰另一侧肩膀",
+      "steps": [
+        "看成人慢慢指自己的身体部位，听他说“右手碰左膝”或“左手碰肩膀”。",
+        "你跟着模仿，用手碰成人说到的部位。",
+        "也可以改成站着，用手碰另一侧肩膀。"
+      ],
+      "lowerStep": "先碰同一边、坐着做",
+      "progressStep": "加入 2–3 步顺序或站姿轻触",
+      "safety": "慢速、舒适范围，不压膝不过度扭转；坐或站由孩子选；不比赛速度，成人只示范不纠正“僵硬”",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-11",
+      "version": 1,
+      "status": "reviewed",
+      "title": "拍球—接球小搭档",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "sports_basketball",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [],
+      "fmsTags": [
+        "操控"
+      ],
+      "equipment": [
+        "大小适中的软球"
+      ],
+      "equipmentAlternative": "缺少大小适中的软球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球或可吞入的小球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "站在固定点用一只手向下拍软球，球弹起后用双手捧接；接住再开始下一轮",
+      "steps": [
+        "你站在固定点，用一只手向下拍软球。",
+        "球弹起后，你用双手捧接住。",
+        "接住后，再开始下一轮。"
+      ],
+      "lowerStep": "双手一起拍再双手接",
+      "progressStep": "左右手轮流拍，再在胸前接住",
+      "safety": "球要柔软、不能吞入；地面干燥；不追逐滚到路边的球，成人先看路；拍球高度在腰部以下",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-12",
+      "version": 1,
+      "status": "reviewed",
+      "title": "左右手交替拍球",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "swap_horiz",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [
+        "C2"
+      ],
+      "fmsTags": [
+        "操控"
+      ],
+      "equipment": [
+        "软球"
+      ],
+      "equipmentAlternative": "缺少软球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球或可吞入的小球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "在固定点，右手拍一次接住，再左手拍一次；熟悉后连续交替拍球，不追速度",
+      "steps": [
+        "你在固定点，用右手拍一次球，再接住。",
+        "再用左手拍一次球，再接住。",
+        "熟悉后，左右手连续交替拍球，不追速度。"
+      ],
+      "lowerStep": "每只手拍一次后抱住球",
+      "progressStep": "每只手连续拍两下再换；加入停住后抱球",
+      "safety": "不设次数挑战，累了就抱球休息；周围无易碎物；手腕酸停止；球滚远由成人处理",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-13",
+      "version": 1,
+      "status": "reviewed",
+      "title": "交叉小触碰",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "accessibility_new",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "稳定"
+      ],
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "站稳，慢慢用右手碰左大腿、左手碰右大腿，再慢慢返回；成人一次给一个指令",
+      "steps": [
+        "你站稳，听成人一次给一个指令。",
+        "你慢慢用右手碰左大腿，再慢慢返回。",
+        "你慢慢用左手碰右大腿，再慢慢返回。"
+      ],
+      "lowerStep": "先同侧触碰、坐着做",
+      "progressStep": "连做“右碰左、左碰右、拍手”三步",
+      "safety": "站不稳可扶墙或坐姿；动作慢、不旋转躯干过猛；膝/髋疼痛停止；不数次数考核",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-14",
+      "version": 1,
+      "status": "reviewed",
+      "title": "单脚小树接丝巾",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "park",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C2"
+      ],
+      "fmsTags": [
+        "稳定",
+        "操控"
+      ],
+      "equipment": [
+        "大方丝巾"
+      ],
+      "equipmentAlternative": "缺少大方丝巾时先跳过这个游戏，改玩不依赖器材的活动；不要用气球、易碎物或小件物品替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "单脚站好，成人把丝巾轻抛到胸前高度，孩子双手接住；站不稳扶墙也算完成",
+      "steps": [
+        "你单脚站好；成人把丝巾轻轻抛到胸前高度。",
+        "你用双手接住丝巾。",
+        "站不稳时，可以扶墙，这样也算完成。"
+      ],
+      "lowerStep": "双脚站或一手扶墙",
+      "progressStep": "单手接，或换脚站后再接",
+      "safety": "只在平整地面站；不站软垫/床/凳；成人一臂距离；允许频繁换脚；恶心/头晕立即坐下，不在运动后做旋转",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": false,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-15",
+      "version": 1,
+      "status": "reviewed",
+      "title": "绕杯控软球",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "sports_tennis",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [
+        "C4"
+      ],
+      "fmsTags": [
+        "操控",
+        "移动"
+      ],
+      "equipment": [
+        "软球",
+        "塑料杯（3–4 个）"
+      ],
+      "equipmentAlternative": "缺少软球和塑料杯（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；不要用玻璃杯、易碎物或硬球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 3,
+      "widthMeters": 3,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "把 3–4 个塑料杯摆成弯曲路线，用一只手指轻轻向下拍软球，沿路线绕到终点后抱住球",
+      "steps": [
+        "把 3–4 个塑料杯摆成一条弯曲路线。",
+        "你用一只手指轻轻向下拍软球，沿着路线绕行。",
+        "到终点后抱住球。"
+      ],
+      "lowerStep": "用滚球绕杯或直线滚球",
+      "progressStep": "左右手换着拍球绕杯，再返回",
+      "safety": "杯距够宽、路线无玻璃；走而不是跑；球滚到桌下不追进危险区域；6–8 岁用足够大的软球",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-16",
+      "version": 1,
+      "status": "reviewed",
+      "title": "格子停一停",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "grid_on",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C7"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "美纹纸"
+      ],
+      "equipmentAlternative": "缺少美纹纸时先跳过这个游戏，改玩不依赖器材的活动；不要用松散纸片或湿滑物代替地面格子。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "地面贴 2×3 格，成人指一格，孩子走近后用任意一脚稳稳站进去，保持两秒再出来；不要求远跳",
+      "steps": [
+        "地面贴好 2×3 格，听成人指出其中一格。",
+        "你走近那一格，用任意一脚稳稳站进去。",
+        "保持两秒，再出来。不要求远跳。"
+      ],
+      "lowerStep": "直接站进格子或双脚落地",
+      "progressStep": "听“左/右”选脚进格，或一格接一格走",
+      "safety": "本项不设远跳/连续跳；如需轻跳，仅平地低高度、轻落地、几次即停；膝踝痛停止；地面防滑",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-17",
+      "version": 1,
+      "status": "reviewed",
+      "title": "侧向滑步摸标志",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "open_with",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C4"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "两个软标志或胶带"
+      ],
+      "equipmentAlternative": "缺少两个软标志和胶带（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；两者有其一即可作标志，不要用硬重、尖锐或易绊倒的物品当标志。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 3,
+      "widthMeters": 3,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "地上相隔 2 米贴两个标志，孩子侧向小步移动，到边后用手轻触标志，再换方向返回；只走或轻滑，不冲刺",
+      "steps": [
+        "地上相隔 2 米贴好两个标志。",
+        "你侧向小步移动，到边后用手轻触标志。",
+        "再换方向返回；只走或轻滑，不冲刺。"
+      ],
+      "lowerStep": "只做侧向走、缩短距离",
+      "progressStep": "连续侧移两个来回，或到点停两秒再返回",
+      "safety": "不设计时赛；路线清空；穿合脚防滑鞋；膝盖向内塌或不适应减小步幅/停止；不后撤到家具旁",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-18",
+      "version": 1,
+      "status": "reviewed",
+      "title": "照镜子",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "flip",
+      "primaryCoordination": "C4",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "稳定"
+      ],
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人与孩子面对面，成人慢慢抬一只手/一条腿或点头，孩子当“小镜子”照做",
+      "steps": [
+        "你和成人面对面站好。",
+        "成人慢慢抬起一只手或一条腿，或者点点头。",
+        "你当“小镜子”，照着成人的动作做。"
+      ],
+      "lowerStep": "只做手臂动作、坐姿",
+      "progressStep": "站姿加入对侧手脚，或交换角色由孩子领做",
+      "safety": "成人动作慢且幅度小；不做快速旋转/倒立；孩子看不懂时放慢或只做一步；不嘲笑镜面方向错了",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": false,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-19",
+      "version": 1,
+      "status": "reviewed",
+      "title": "软球抛接小搭档",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "sync_alt",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [],
+      "fmsTags": [
+        "操控"
+      ],
+      "equipment": [
+        "软球"
+      ],
+      "equipmentAlternative": "没有软球时，可按原表降阶改用更大更轻的球或丝巾并缩短距离，仍需在胸前高度轻抛；不要用硬球替代。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "两人相距约 2 米，孩子双手从下往上抛软球给成人，成人在胸前高度轻轻接住再抛回",
+      "steps": [
+        "你和成人相距约 2 米。",
+        "你用双手从下往上抛软球给成人。",
+        "成人在胸前高度轻轻接住，再抛回给你。"
+      ],
+      "lowerStep": "更近、更大更轻的球/丝巾",
+      "progressStep": "孩子尝试一手接或抛后原地拍一下手再接",
+      "safety": "只在胸前高度，不对脸/头抛；不后退到楼梯或门槛；接不到就捡球重来，不责怪；成人控制力度",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": false,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-20",
+      "version": 1,
+      "status": "reviewed",
+      "title": "四拍节奏脚步",
+      "ageBand": "6-8",
+      "estimatedMinutes": 5,
+      "icon": "queue_music",
+      "primaryCoordination": "C5",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "小鼓（可选，可用拍手替代）"
+      ],
+      "equipmentAlternative": "不需要替代：没有小鼓可用拍手；楼下邻居可改拍手或点脚。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人拍四拍慢节奏，孩子跟着节拍原地左右脚交替踏步；第四拍后停住并双手抱抱自己",
+      "steps": [
+        "成人拍四拍慢节奏。",
+        "你跟着节拍，原地左右脚交替踏步。",
+        "第四拍后停住，双手抱抱自己。"
+      ],
+      "lowerStep": "只跟“开始/停”或每两拍换脚",
+      "progressStep": "边踏边拍手，或换一组“踏—踏—拍手—停”模式",
+      "safety": "慢速不追拍；踏步不用力砸地；楼下邻居可改拍手/点脚；不把节奏慢叫“笨”；累了坐下拍手也参与",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "有限证据/研究阶段",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "节奏同步、节拍与动作协调的训练有初步研究，但具体游戏规则和迁移仍未充分验证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "听觉节奏与动作同步研究（如 2024 年 DCD 风险儿童小样本研究）"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-21",
+      "version": 1,
+      "status": "reviewed",
+      "title": "之字变向走走",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "alt_route",
+      "primaryCoordination": "C4",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "软标志（4–5 个）或塑料杯"
+      ],
+      "equipmentAlternative": "缺少软标志和塑料杯（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；两者有其一即可布置路线，不要用玻璃杯、易碎物或硬物替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 5,
+      "widthMeters": 3,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "用 4–5 个软标志/杯子摆出弯曲路线，孩子在中速走或轻快走中绕过每个标志，最后停稳；不要求冲刺",
+      "steps": [
+        "用 4–5 个软标志或杯子摆出一条弯曲路线。",
+        "你以中速走或轻快走，绕过每一个标志。",
+        "走完后停稳；不要求冲刺。"
+      ],
+      "lowerStep": "走直线、加宽转弯",
+      "progressStep": "轻慢跑绕过，或听到口令换方向；不按秒数计名次",
+      "safety": "只在干燥防滑地面；跑动时安全范围更大；不把速度放第一位；有扭伤史或膝踝不适改为步行；避开楼梯与湿滑砖",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-22",
+      "version": 1,
+      "status": "reviewed",
+      "title": "短绳节奏（可选，不计数）",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "sports_gymnastics",
+      "primaryCoordination": "C5",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "移动",
+        "操控",
+        "稳定"
+      ],
+      "equipment": [
+        "合适长度的轻绳"
+      ],
+      "equipmentAlternative": "没有合适长度的轻绳时，可按原表降阶改为空手节奏点脚，不做跳绳动作；不要用长度不合适的绳或勉强大跳。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 3,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": true,
+      "howToPlay": "孩子自愿尝试：成人协助调绳，先空手做“起—落”节奏，再每次只跳 1 下就停；不设置连续次数目标",
+      "steps": [
+        "你自愿尝试时，先由成人协助调好绳。",
+        "你先空手做“起—落”节奏。",
+        "再每次只跳 1 下就停；不设置连续次数目标。"
+      ],
+      "lowerStep": "空手节奏点脚或成人慢慢摇绳孩子跳过",
+      "progressStep": "孩子自己摇绳 1–2 下停住；不推荐双摇/高频连续跳",
+      "safety": "本项必须可选；穿减震防滑鞋，尽量在有缓冲的平整场地，不在滑瓷砖/不平地毯/硬水泥上勉强大跳；心脏、关节、骨骼或医生限制者先遵医嘱；任何疼痛/头晕停止；不做耐力或速度比拼",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "有限证据/研究阶段",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "节奏同步、节拍与动作协调的训练有初步研究，但具体游戏规则和迁移仍未充分验证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "听觉节奏与动作同步研究（如 2024 年 DCD 风险儿童小样本研究）"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-23",
+      "version": 1,
+      "status": "reviewed",
+      "title": "侧向交叉步走",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "directions_walk",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "胶带或路线标志"
+      ],
+      "equipmentAlternative": "缺少胶带和路线标志（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；两者有其一即可标记路线，不要用易滑动、尖锐或易绊倒的物品标记路线。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 4,
+      "widthMeters": 3,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "沿一条 3–4 米宽路线慢走：侧向迈一步，再让另一只脚从前方交叉走过，换方向返回；先不交叉也可",
+      "steps": [
+        "你沿一条 3–4 米宽的路线慢慢走。",
+        "你侧向迈一步，再让另一只脚从前方交叉走过。",
+        "换方向返回；先不交叉也可以。"
+      ],
+      "lowerStep": "只做侧向并步走",
+      "progressStep": "加摆臂或“交叉—并步—拍手”四拍组合",
+      "safety": "不争速度、不做大幅髋内旋；穿防滑鞋；路线无障碍；出现膝/髋疼痛或总绊脚就退回并步；不嘲笑“笨手笨脚”",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-24",
+      "version": 1,
+      "status": "reviewed",
+      "title": "单脚平衡传软球",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "balance",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C2"
+      ],
+      "fmsTags": [
+        "稳定",
+        "操控"
+      ],
+      "equipment": [
+        "软球"
+      ],
+      "equipmentAlternative": "缺少软球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球或可吞入的小球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 3,
+      "widthMeters": 3,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "单脚站在固定点，与成人相隔 2 米轻抛接软球；球抛在胸前高度，成人控制力度",
+      "steps": [
+        "你在固定点单脚站好，与成人相隔 2 米。",
+        "你们轻抛接软球；球抛在胸前高度，由成人控制力度。"
+      ],
+      "lowerStep": "双脚站、扶墙/靠近墙，或先单脚站不提球",
+      "progressStep": "换支撑脚、单手接或接球后放下脚再站",
+      "safety": "不在不稳定表面或旋转后做；接球失败先站稳，不急着追球；成人一臂内可保护；头晕/踝不稳停下并坐下",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": false,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-25",
+      "version": 1,
+      "status": "reviewed",
+      "title": "双丝巾交替接",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "swap_calls",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "操控"
+      ],
+      "equipment": [
+        "大方轻丝巾（2 条）"
+      ],
+      "equipmentAlternative": "缺少两条大方轻丝巾时：若只有一条，可按原表降阶改成一条丝巾左右手递接；一条也没有时先跳过这个游戏，改玩不依赖器材的活动，不要用气球、易碎物或小件物品替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动；仅在一条大方轻丝巾也没有时跳过（只有一条时可按原表降阶用一条）。",
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子拿两条轻丝巾，先把 A 轻抛起、用另一只手接住；再做 A→左手、B→右手的交替；不要求同时双手抛接",
+      "steps": [
+        "你拿两条轻丝巾，先把 A 轻轻抛起，用另一只手接住。",
+        "再做 A 到左手、B 到右手的交替。",
+        "记住：不要求同时双手抛接。"
+      ],
+      "lowerStep": "一条丝巾左右手递接",
+      "progressStep": "两条依次轻抛，换手接住；成人帮忙抛一条也可",
+      "safety": "清空风扇、灯具和易碎物；不蒙脸不入口；抛低一些；不追求连续次数；过程掉了就捡起重来",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-26",
+      "version": 1,
+      "status": "reviewed",
+      "title": "四足爬行绕小弯",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "child_care",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [
+        "C4"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "防滑垫",
+        "软垫"
+      ],
+      "equipmentAlternative": "缺少防滑垫时先跳过这个游戏，改玩不依赖器材的活动；不要用会滑动的垫子或不平整表面替代。缺少软垫时，可按降阶缩短距离、只走直线，不绕障；腕/膝/肩不适时按原表安全提示改为站姿绕障。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动；缺少防滑垫时跳过，缺软垫时可按原表降阶改为缩短距离、只走直线、不做绕障。",
+      "lengthMeters": 4,
+      "widthMeters": 2,
+      "soundLevel": "中等声音（轻爬）",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "在垫上用“手和脚都着地”的姿势走过 3–4 米，绕过一个小软垫；成人可先示范低姿势",
+      "steps": [
+        "在垫上，你用“手和脚都着地”的姿势准备好。",
+        "成人可以先示范低姿势，你照着做。",
+        "你用这个姿势走过 3–4 米，绕过一个小软垫。"
+      ],
+      "lowerStep": "缩短距离、只走直线或扶髋辅助",
+      "progressStep": "绕过两个标志或加“停—转头看—继续”（不扭曲手腕）",
+      "safety": "腕/膝/肩部不适、体重较大或医生限制者改站姿绕障；手腕保持自然，不长时间骨节疼痛地撑；垫子固定不滑动；爬完洗手",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-27",
+      "version": 1,
+      "status": "reviewed",
+      "title": "反向小口令",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "record_voice_over",
+      "primaryCoordination": "C6",
+      "secondaryCoordination": [
+        "C4"
+      ],
+      "fmsTags": [
+        "稳定"
+      ],
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子原地站好；成人说“举左手”，孩子举右手；“摸头”则摸肩；先从两个口令开始",
+      "steps": [
+        "你原地站好，先从两个口令开始。",
+        "成人说“举左手”，你就举右手。",
+        "成人说“摸头”，你就摸肩。"
+      ],
+      "lowerStep": "先按正常口令做",
+      "progressStep": "三个口令，或成人随机切换“正常/反向”规则",
+      "safety": "不设计淘汰、抢答或罚站；大脑卡住很正常，可慢下来或回到正常口令；原地完成不相撞；空间小时不出拳/不跑动",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "反应转换训练的研究有限，本游戏为经验性设计",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "docs/COORDINATION-ACTIVITY-LIBRARY.md §2、§7（C6 反应与动作转换缺少直接研究；经验性设计）"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-28",
+      "version": 1,
+      "status": "reviewed",
+      "title": "脚背/脚内侧控软球",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "sports_soccer",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "操控",
+        "移动"
+      ],
+      "equipment": [
+        "轻软泡沫球"
+      ],
+      "equipmentAlternative": "缺少轻软泡沫球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球、重球或易碎物替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "lengthMeters": 3,
+      "widthMeters": 3,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "用脚内侧轻轻碰触地上的软球，让它滚向指定方向，再走过去用脚挡住或踩停；不大力踢",
+      "steps": [
+        "你用脚内侧轻轻碰触地上的软球，让它滚向指定方向。",
+        "你再走过去，用脚挡住或踩停软球。",
+        "整个过程不大力踢。"
+      ],
+      "lowerStep": "用手滚球到脚边，孩子只用脚挡住",
+      "progressStep": "左右脚轮流轻触，或绕一个小障碍",
+      "safety": "只在无易碎物的干燥区域；用轻软球，不猛踢、不对人/玻璃；穿合脚运动鞋；球滚到楼梯/厨房停下由成人处理",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-29",
+      "version": 1,
+      "status": "reviewed",
+      "title": "家庭节奏小创作",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "family_restroom",
+      "primaryCoordination": "C7",
+      "secondaryCoordination": [
+        "C5"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 3,
+      "soundLevel": "中等声音（可改轻声拍手）",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "家人和孩子一起编一个 4–8 拍的“节奏小片段”：拍手、踏步、抬臂、停住任选；先模仿，再一起表演，可交换领做",
+      "steps": [
+        "你和家人一起编一个 4–8 拍的“节奏小片段”，拍手、踏步、抬臂、停住任选。",
+        "先模仿，再一起表演。",
+        "可以交换领做。"
+      ],
+      "lowerStep": "复制成人 2 拍动作",
+      "progressStep": "加入第三个动作，或让另一位家人领做；允许慢节奏",
+      "safety": "动作简单、幅度小，不跳跃旋转；楼下邻居可改为坐姿拍手；没有“谁编得最好”；不把顺序记不住当失败",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "动作计划/问题解决类游戏的具体规则与迁移缺少直接验证",
+      "canSolo": false,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "docs/COORDINATION-ACTIVITY-LIBRARY.md §2、§7（动作计划/问题解决类游戏缺少直接验证；经验性设计）",
+        "听觉节奏与动作同步研究（如 2024 年 DCD 风险儿童小样本研究）"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-30",
+      "version": 1,
+      "status": "reviewed",
+      "title": "持勺运软物",
+      "ageBand": "9-12",
+      "estimatedMinutes": 6,
+      "icon": "restaurant",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "操控",
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "大塑料勺",
+        "软豆袋",
+        "软筐",
+        "坐垫（1 个）"
+      ],
+      "equipmentAlternative": "缺少大塑料勺、软豆袋或软筐时先跳过这个游戏，改玩不依赖器材的活动；不要用小勺、豆子等细小组件替代。缺少坐垫时，可按降阶缩短直线路线，不做绕障。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动；缺少大塑料勺、软豆袋或软筐时跳过，缺坐垫时可按原表降阶改为缩短直线路线、不做绕障。",
+      "lengthMeters": null,
+      "widthMeters": null,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "用大塑料勺托住一只软豆袋，走 3–4 米直线，途中绕一个坐垫，到终点把豆袋放进软筐；成人可陪走",
+      "steps": [
+        "你用大塑料勺托住一只软豆袋。",
+        "你走 3–4 米直线，途中绕过一个坐垫；成人可以陪走。",
+        "到终点后，你把豆袋放进软筐。"
+      ],
+      "lowerStep": "双手托托盘/缩短直线并允许用手扶",
+      "progressStep": "单手轻托、绕一个弯或过一条地面胶带；不奔跑",
+      "safety": "豆袋规格要足够大且结实，不能放入口鼻；不边吃边走；勺口无尖刺；地面干燥；失败重来，不催促；3–5 岁只用大号软物，不换成小勺、豆子等细小组件",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "综述支持（存在异质性与局限）",
+      "designLabel": "具体游戏规则与渐进：经验性设计",
+      "evidenceBoundary": "儿童基本动作技能干预有系统综述与Meta分析支持，但研究存在异质性和局限，不等于本游戏或个体效果保证",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+    }
+  ]
+}

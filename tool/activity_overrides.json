@@ -1,0 +1,684 @@
+{
+  "notes": [
+    "人审日期：2026-12-29。审核性质：项目负责人确认已审核，非具名临床专家签核。",
+    "全部 30 项逐项人审；steps 仅做拆句、第二人称化和原文信息重排，未新增未审核动作、难度或器材。",
+    "equipment 用“（可选）”标出非必需器材；equipmentAlternative 对无必需器材者写“不需要替代”，对有安全替代者引用原表降阶或安全边界，其余明确跳过。没有把气球、硬球、小零件或湿滑物写成替代方案。",
+    "sourceRefs 仅引用 docs/COORDINATION-ACTIVITY-LIBRARY.md §2 的通用证据标签或 §2/§7 的通用设计锚点，不代表该游戏的特异性效果或个体效果保证。",
+    "canSolo 按“原版或原表降阶能否在没有伙伴主动配合时完成”逐项判断；成人只读口令、给节拍、示范或安全看护不单独视为伙伴配合。",
+    "requiresJump 只看原版玩法是否必须有双脚离地或跳跃：仅 KF-CO-22 原版含“每次只跳 1 下”，故为 true；其原表降阶“空手节奏点脚”不需跳。KF-CO-16 原版仅走/站进格子且明确“不要求远跳”，轻跳只在安全提示中可选；KF-CO-29 原版为拍手、踏步、抬臂、停住且安全提示明确“不跳跃旋转”；单脚站和抬脚不等于双脚离地，其余活动原版均无跳跃要求，故这 29 项为 false。"
+  ],
+  "activities": [
+    {
+      "id": "KF-CO-01",
+      "icon": "traffic_light",
+      "equipment": [
+        "小沙锤（可选）"
+      ],
+      "equipmentAlternative": "不需要替代：小沙锤是可选项，没有它也可直接听语言口令玩。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "有语言口令",
+      "steps": [
+        "听成人说“绿灯，走一走”，你在 3×3 米内慢慢走。",
+        "听到“红灯”，你立刻停住，像小雕像一样。",
+        "停稳后，再听口令换下一轮。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "原版只有成人语言口令，孩子独立走、停；小沙锤不是必需器材。",
+      "sourceRefs": [
+        "docs/COORDINATION-ACTIVITY-LIBRARY.md §2、§7（C6 反应与动作转换缺少直接研究；经验性设计）"
+      ]
+    },
+    {
+      "id": "KF-CO-02",
+      "icon": "pets",
+      "equipment": [
+        "防滑爬行垫（可选）"
+      ],
+      "equipmentAlternative": "不需要替代：防滑爬行垫是可选项，没有它也可在平整防滑地面玩；低龄爬行距离要短，膝/腕不适就换站姿。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "较活跃",
+      "steps": [
+        "先看成人示范 3–4 步不同的“动物走”：企鹅左右摇走、小鸭蹲低走、小手小脚爬。",
+        "你选一个动物走，跟着做。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "成人仅示范，孩子自选并跟做；不需要伙伴主动配合动作。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-03",
+      "icon": "linear_scale",
+      "equipment": [
+        "美纹纸或软绳"
+      ],
+      "equipmentAlternative": "缺少美纹纸和软绳（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；两者有其一即可布置路线，不要用尖锐、湿滑或会绊倒的物品代替。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "在地面贴一条胶带或摆好一条软绳，作为“窄路”。",
+        "你沿着“窄路”走，手臂可以张开。",
+        "走到终点，停两秒，再转身。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立沿地面路线走、停、转身；成人只近身看护。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-04",
+      "icon": "sports_volleyball",
+      "equipment": [
+        "直径足够大的软球（不可吞入）"
+      ],
+      "equipmentAlternative": "缺少直径足够大的软球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球、可吞入的小球或气球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你和成人相隔 1.5–2 米，面对面坐好或跪好。",
+        "你用双手把大软球推过地面。",
+        "球滚回来时，你用双手抱接住。"
+      ],
+      "canSolo": false,
+      "canSoloRationale": "原版要求成人与孩子面对面互相滚接球；降阶仍围绕双方滚接。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-05",
+      "icon": "air",
+      "equipment": [
+        "无小零件的轻丝巾"
+      ],
+      "equipmentAlternative": "缺少大方、无小零件的轻丝巾时先跳过这个游戏，改玩不依赖器材的活动；不要用气球、易碎物或小件物品替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你把大方丝巾向上轻轻抛起。",
+        "你用双手接住落下来的丝巾。",
+        "熟练后，可以加“拍一下手再接”。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "原版由孩子自己轻抛、自己用双手接住；成人抛接只是降阶选项。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-06",
+      "icon": "inbox",
+      "equipment": [
+        "软沙包",
+        "宽口软筐或收纳篮"
+      ],
+      "equipmentAlternative": "缺少软沙包和宽口软筐/收纳篮（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；不要用石头、硬球或易碎容器替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你站在 1–2 米线后，双手拿好软沙包。",
+        "你用双手从下往上抛软沙包，投向宽口软筐或收纳篮。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "原版是孩子向地面上的固定软筐抛投；成人抱筐只是降阶选项。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-07",
+      "icon": "touch_app",
+      "equipment": [
+        "手印/脚印大卡片",
+        "固定用胶带"
+      ],
+      "equipmentAlternative": "缺少手印/脚印大卡片和固定胶带（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；不要用未固定的卡片、湿滑或易碎物替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "地面摆好 4–6 张手印/脚印卡。",
+        "听成人提示“踏一踏手印、踩一踩脚印”。",
+        "你按提示走或爬到终点。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子按成人提示独立走或爬到终点；成人只发口令，不需要做伙伴动作。",
+      "sourceRefs": [
+        "docs/COORDINATION-ACTIVITY-LIBRARY.md §2、§7（动作计划/问题解决类游戏缺少直接验证；经验性设计）"
+      ]
+    },
+    {
+      "id": "KF-CO-08",
+      "icon": "graphic_eq",
+      "equipment": [
+        "小手鼓（可选，可用拍手替代）"
+      ],
+      "equipmentAlternative": "不需要替代：没有小手鼓可用拍手；邻里敏感时改拍手或轻踏地。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "中等声音",
+      "steps": [
+        "成人用手拍或小鼓打出慢节拍。",
+        "你跟着拍子走。",
+        "拍子一停，你也停住并保持一下。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "成人只提供节拍或拍手口令，孩子自行走、停并保持；不用伙伴身体动作或器材。",
+      "sourceRefs": [
+        "听觉节奏与动作同步研究（如 2024 年 DCD 风险儿童小样本研究）"
+      ]
+    },
+    {
+      "id": "KF-CO-09",
+      "icon": "local_shipping",
+      "equipment": [
+        "软玩偶",
+        "坐垫（2 个）"
+      ],
+      "equipmentAlternative": "缺少软玩偶时，可按原表安全提示改用小毛巾，仍需双手抱住或托住；缺少坐垫时，可按降阶走直线、缩短距离，不做绕障。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "中等声音（轻踏）",
+      "steps": [
+        "你用双手抱住或托住一个软玩偶，站在起点。",
+        "你抱着软玩偶，轻轻绕过路上的两个坐垫。",
+        "你走到 3–4 米外的垫子旁，把软玩偶放下。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独自抱玩偶行走、绕障并放下；成人陪走是可选降阶，不是必需伙伴。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-10",
+      "icon": "pan_tool",
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "看成人慢慢指自己的身体部位，听他说“右手碰左膝”或“左手碰肩膀”。",
+        "你跟着模仿，用手碰成人说到的部位。",
+        "也可以改成站着，用手碰另一侧肩膀。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "成人只指认、发口令和示范，孩子独立触碰自己的身体部位。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-11",
+      "icon": "sports_basketball",
+      "equipment": [
+        "大小适中的软球"
+      ],
+      "equipmentAlternative": "缺少大小适中的软球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球或可吞入的小球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "中等声音",
+      "steps": [
+        "你站在固定点，用一只手向下拍软球。",
+        "球弹起后，你用双手捧接住。",
+        "接住后，再开始下一轮。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立向下拍球、等球弹起并用双手捧接，不需要伙伴参与动作。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-12",
+      "icon": "swap_horiz",
+      "equipment": [
+        "软球"
+      ],
+      "equipmentAlternative": "缺少软球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球或可吞入的小球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "中等声音",
+      "steps": [
+        "你在固定点，用右手拍一次球，再接住。",
+        "再用左手拍一次球，再接住。",
+        "熟悉后，左右手连续交替拍球，不追速度。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立用左右手拍球并接住，不需要伙伴配合。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-13",
+      "icon": "accessibility_new",
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你站稳，听成人一次给一个指令。",
+        "你慢慢用右手碰左大腿，再慢慢返回。",
+        "你慢慢用左手碰右大腿，再慢慢返回。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "成人每次只给一个口令，孩子独立完成同侧/对侧触碰和返回。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-14",
+      "icon": "park",
+      "equipment": [
+        "大方丝巾"
+      ],
+      "equipmentAlternative": "缺少大方丝巾时先跳过这个游戏，改玩不依赖器材的活动；不要用气球、易碎物或小件物品替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你单脚站好；成人把丝巾轻轻抛到胸前高度。",
+        "你用双手接住丝巾。",
+        "站不稳时，可以扶墙，这样也算完成。"
+      ],
+      "canSolo": false,
+      "canSoloRationale": "原版必须由成人把丝巾抛到胸前高度，孩子接住；降阶仍保留成人抛、孩子接。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Wick 等（2017）托幼基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-15",
+      "icon": "sports_tennis",
+      "equipment": [
+        "软球",
+        "塑料杯（3–4 个）"
+      ],
+      "equipmentAlternative": "缺少软球和塑料杯（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；不要用玻璃杯、易碎物或硬球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "中等声音",
+      "steps": [
+        "把 3–4 个塑料杯摆成一条弯曲路线。",
+        "你用一只手指轻轻向下拍软球，沿着路线绕行。",
+        "到终点后抱住球。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立用手指轻拍软球绕杯并抱球，成人无需参与动作。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-16",
+      "icon": "grid_on",
+      "equipment": [
+        "美纹纸"
+      ],
+      "equipmentAlternative": "缺少美纹纸时先跳过这个游戏，改玩不依赖器材的活动；不要用松散纸片或湿滑物代替地面格子。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "地面贴好 2×3 格，听成人指出其中一格。",
+        "你走近那一格，用任意一脚稳稳站进去。",
+        "保持两秒，再出来。不要求远跳。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "成人只指格和给口令；孩子独立走近、站入、停两秒再出来。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-17",
+      "icon": "open_with",
+      "equipment": [
+        "两个软标志或胶带"
+      ],
+      "equipmentAlternative": "缺少两个软标志和胶带（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；两者有其一即可作标志，不要用硬重、尖锐或易绊倒的物品当标志。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "中等声音",
+      "steps": [
+        "地上相隔 2 米贴好两个标志。",
+        "你侧向小步移动，到边后用手轻触标志。",
+        "再换方向返回；只走或轻滑，不冲刺。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立侧向移动、触标、换方向返回，不需要伙伴配合。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-18",
+      "icon": "flip",
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你和成人面对面站好。",
+        "成人慢慢抬起一只手或一条腿，或者点点头。",
+        "你当“小镜子”，照着成人的动作做。"
+      ],
+      "canSolo": false,
+      "canSoloRationale": "原版要求孩子镜像成人主动做出的动作；成人是必需的主动示范伙伴。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-19",
+      "icon": "sync_alt",
+      "equipment": [
+        "软球"
+      ],
+      "equipmentAlternative": "没有软球时，可按原表降阶改用更大更轻的球或丝巾并缩短距离，仍需在胸前高度轻抛；不要用硬球替代。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你和成人相距约 2 米。",
+        "你用双手从下往上抛软球给成人。",
+        "成人在胸前高度轻轻接住，再抛回给你。"
+      ],
+      "canSolo": false,
+      "canSoloRationale": "原版要求成人与孩子互相抛接软球；原表降阶仍是由成人接抛。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-20",
+      "icon": "queue_music",
+      "equipment": [
+        "小鼓（可选，可用拍手替代）"
+      ],
+      "equipmentAlternative": "不需要替代：没有小鼓可用拍手；楼下邻居可改拍手或点脚。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "中等声音",
+      "steps": [
+        "成人拍四拍慢节奏。",
+        "你跟着节拍，原地左右脚交替踏步。",
+        "第四拍后停住，双手抱抱自己。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "成人只拍节奏或给口令，孩子自行交替踏步、停住并抱抱自己。",
+      "sourceRefs": [
+        "听觉节奏与动作同步研究（如 2024 年 DCD 风险儿童小样本研究）"
+      ]
+    },
+    {
+      "id": "KF-CO-21",
+      "icon": "alt_route",
+      "equipment": [
+        "软标志（4–5 个）或塑料杯"
+      ],
+      "equipmentAlternative": "缺少软标志和塑料杯（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；两者有其一即可布置路线，不要用玻璃杯、易碎物或硬物替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "中等声音",
+      "steps": [
+        "用 4–5 个软标志或杯子摆出一条弯曲路线。",
+        "你以中速走或轻快走，绕过每一个标志。",
+        "走完后停稳；不要求冲刺。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立沿弯曲路线绕过每个标志并停稳，成人无需参与动作。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-22",
+      "icon": "sports_gymnastics",
+      "equipment": [
+        "合适长度的轻绳"
+      ],
+      "equipmentAlternative": "没有合适长度的轻绳时，可按原表降阶改为空手节奏点脚，不做跳绳动作；不要用长度不合适的绳或勉强大跳。",
+      "skipReason": null,
+      "requiresJump": true,
+      "soundLevel": "中等声音",
+      "steps": [
+        "你自愿尝试时，先由成人协助调好绳。",
+        "你先空手做“起—落”节奏。",
+        "再每次只跳 1 下就停；不设置连续次数目标。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "原表降阶含“空手节奏点脚”，可不摇绳、不依赖伙伴；成人协助调绳和摇绳都只是可选支持。",
+      "sourceRefs": [
+        "听觉节奏与动作同步研究（如 2024 年 DCD 风险儿童小样本研究）"
+      ]
+    },
+    {
+      "id": "KF-CO-23",
+      "icon": "directions_walk",
+      "equipment": [
+        "胶带或路线标志"
+      ],
+      "equipmentAlternative": "缺少胶带和路线标志（两者都没有）时先跳过这个游戏，改玩不依赖器材的活动；两者有其一即可标记路线，不要用易滑动、尖锐或易绊倒的物品标记路线。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你沿一条 3–4 米宽的路线慢慢走。",
+        "你侧向迈一步，再让另一只脚从前方交叉走过。",
+        "换方向返回；先不交叉也可以。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立侧向并步或交叉走、换方向返回，不需要伙伴动作。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-24",
+      "icon": "balance",
+      "equipment": [
+        "软球"
+      ],
+      "equipmentAlternative": "缺少软球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球或可吞入的小球替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你在固定点单脚站好，与成人相隔 2 米。",
+        "你们轻抛接软球；球抛在胸前高度，由成人控制力度。"
+      ],
+      "canSolo": false,
+      "canSoloRationale": "原版要求孩子单脚站时与成人互相轻抛接软球；降阶仍保留抛接。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析",
+        "Gebel 等（2018）儿童青少年平衡训练 meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-25",
+      "icon": "swap_calls",
+      "equipment": [
+        "大方轻丝巾（2 条）"
+      ],
+      "equipmentAlternative": "缺少两条大方轻丝巾时：若只有一条，可按原表降阶改成一条丝巾左右手递接；一条也没有时先跳过这个游戏，改玩不依赖器材的活动，不要用气球、易碎物或小件物品替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动；仅在一条大方轻丝巾也没有时跳过（只有一条时可按原表降阶用一条）。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你拿两条轻丝巾，先把 A 轻轻抛起，用另一只手接住。",
+        "再做 A 到左手、B 到右手的交替。",
+        "记住：不要求同时双手抛接。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "原版由孩子自己拿两条丝巾抛接；成人帮忙抛一条只是降阶中的可选项。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-26",
+      "icon": "child_care",
+      "equipment": [
+        "防滑垫",
+        "软垫"
+      ],
+      "equipmentAlternative": "缺少防滑垫时先跳过这个游戏，改玩不依赖器材的活动；不要用会滑动的垫子或不平整表面替代。缺少软垫时，可按降阶缩短距离、只走直线，不绕障；腕/膝/肩不适时按原表安全提示改为站姿绕障。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动；缺少防滑垫时跳过，缺软垫时可按原表降阶改为缩短距离、只走直线、不做绕障。",
+      "requiresJump": false,
+      "soundLevel": "中等声音（轻爬）",
+      "steps": [
+        "在垫上，你用“手和脚都着地”的姿势准备好。",
+        "成人可以先示范低姿势，你照着做。",
+        "你用这个姿势走过 3–4 米，绕过一个小软垫。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立四足爬行绕障；成人示范只是可选提示，不是必需伙伴动作。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-27",
+      "icon": "record_voice_over",
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你原地站好，先从两个口令开始。",
+        "成人说“举左手”，你就举右手。",
+        "成人说“摸头”，你就摸肩。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "成人只发口令，孩子独立原地做反向动作；不需要伙伴做动作。",
+      "sourceRefs": [
+        "docs/COORDINATION-ACTIVITY-LIBRARY.md §2、§7（C6 反应与动作转换缺少直接研究；经验性设计）"
+      ]
+    },
+    {
+      "id": "KF-CO-28",
+      "icon": "sports_soccer",
+      "equipment": [
+        "轻软泡沫球"
+      ],
+      "equipmentAlternative": "缺少轻软泡沫球时先跳过这个游戏，改玩不依赖器材的活动；不要用硬球、重球或易碎物替代。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动。",
+      "requiresJump": false,
+      "soundLevel": "中等声音",
+      "steps": [
+        "你用脚内侧轻轻碰触地上的软球，让它滚向指定方向。",
+        "你再走过去，用脚挡住或踩停软球。",
+        "整个过程不大力踢。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立用脚内侧触球、走近挡住或踩停；不需要伙伴脚传或配合。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    },
+    {
+      "id": "KF-CO-29",
+      "icon": "family_restroom",
+      "equipment": [
+        "无器材"
+      ],
+      "equipmentAlternative": "不需要替代：这项不需要器材。",
+      "skipReason": null,
+      "requiresJump": false,
+      "soundLevel": "中等声音（可改轻声拍手）",
+      "steps": [
+        "你和家人一起编一个 4–8 拍的“节奏小片段”，拍手、踏步、抬臂、停住任选。",
+        "先模仿，再一起表演。",
+        "可以交换领做。"
+      ],
+      "canSolo": false,
+      "canSoloRationale": "原版要求家人和孩子一起编创并一起表演、交换领做，属于亲子共创。",
+      "sourceRefs": [
+        "docs/COORDINATION-ACTIVITY-LIBRARY.md §2、§7（动作计划/问题解决类游戏缺少直接验证；经验性设计）",
+        "听觉节奏与动作同步研究（如 2024 年 DCD 风险儿童小样本研究）"
+      ]
+    },
+    {
+      "id": "KF-CO-30",
+      "icon": "restaurant",
+      "equipment": [
+        "大塑料勺",
+        "软豆袋",
+        "软筐",
+        "坐垫（1 个）"
+      ],
+      "equipmentAlternative": "缺少大塑料勺、软豆袋或软筐时先跳过这个游戏，改玩不依赖器材的活动；不要用小勺、豆子等细小组件替代。缺少坐垫时，可按降阶缩短直线路线，不做绕障。",
+      "skipReason": "先跳过这个游戏，改玩不依赖器材的活动；缺少大塑料勺、软豆袋或软筐时跳过，缺坐垫时可按原表降阶改为缩短直线路线、不做绕障。",
+      "requiresJump": false,
+      "soundLevel": "安静",
+      "steps": [
+        "你用大塑料勺托住一只软豆袋。",
+        "你走 3–4 米直线，途中绕过一个坐垫；成人可以陪走。",
+        "到终点后，你把豆袋放进软筐。"
+      ],
+      "canSolo": true,
+      "canSoloRationale": "孩子独立持勺托豆袋、绕垫并放进软筐；成人陪走只是原版中的可选项。",
+      "sourceRefs": [
+        "Logan 等（2012）儿童动作技能干预 meta 分析",
+        "Morgan 等（2013）青少年基本动作技能干预系统综述/meta 分析"
+      ]
+    }
+  ]
+}

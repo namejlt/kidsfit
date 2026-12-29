@@ -1,42 +1,47 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
-import 'core/constants/app_constants.dart';
-import 'services/storage_service.dart';
+import 'presentation/app_controller.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // 初始化Hive本地存储
-  await Hive.initFlutter();
-
-  // 打开Hive Boxes
-  await StorageService.initialize();
-
-  // 设置错误处理
-  setupErrorHandling();
-
-  runApp(
-    const ProviderScope(
-      child: KidsFitApp(),
-    ),
-  );
+  try {
+    final controller = await AppController.bootstrap();
+    runApp(KidsFitApp(controller: controller));
+  } catch (error) {
+    runApp(_StartupFailure(error: error));
+  }
 }
 
-/// 设置全局错误处理
-void setupErrorHandling() {
-  // 生产环境错误处理
-  FlutterError.onError = (FlutterErrorDetails details) {
-    // 记录错误日志
-    debugPrint('Flutter Error: ${details.exceptionAsString()}');
-    // 可以发送到错误追踪服务
-  };
+class _StartupFailure extends StatelessWidget {
+  const _StartupFailure({required this.error});
 
-  // 异步错误处理
-  WidgetsBinding.instance.platformDispatcher.onError = (Object error, StackTrace stack) {
-    debugPrint('Platform Error: $error');
-    return true;
-  };
+  final Object error;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('🌱', style: TextStyle(fontSize: 52)),
+                const SizedBox(height: 12),
+                const Text(
+                  '路小动没能打开本地档案',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 12),
+                Text('请确认应用安装完整后重新打开。\\n$error', textAlign: TextAlign.center),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
