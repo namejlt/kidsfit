@@ -8,6 +8,7 @@ import 'app_controller.dart';
 import 'session_screen.dart';
 import 'widgets/activity_visuals.dart';
 import 'widgets/common.dart';
+import 'widgets/sound_toggle.dart';
 
 class TodayScreen extends StatelessWidget {
   const TodayScreen({
@@ -38,9 +39,6 @@ class TodayScreen extends StatelessWidget {
                 ) /
                 60)
             .round();
-    final outdoorToday = controller.outdoorLogs
-        .where((log) => log.occurredOn == localDayOf(controller.now))
-        .fold<int>(0, (sum, log) => sum + log.minutes);
     final plannedCount = plan?.items.length ?? 0;
     final completedPlanned =
         plan?.items.where((item) => item.completedToday).length ?? 0;
@@ -78,14 +76,7 @@ class TodayScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: kPeach,
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                      child: const Text('🌞', style: TextStyle(fontSize: 28)),
-                    ),
+                    SoundToggle(controller: controller),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -94,8 +85,6 @@ class TodayScreen extends StatelessWidget {
                   dailyMinutes: settings.dailyMinutes,
                   plannedCount: plannedCount,
                   completedPlanned: completedPlanned,
-                  outdoorToday: outdoorToday,
-                  outdoorGoal: settings.outdoorGoalMinutes,
                 ),
                 if (active != null && activeActivity != null) ...[
                   const SizedBox(height: 14),
@@ -208,39 +197,24 @@ class TodayScreen extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 20),
-                AppCard(
+                FoldCard(
+                  title: '护眼与户外小提示',
+                  icon: Icons.visibility_outlined,
                   color: const Color(0xFFFFF6E8),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('👀', style: TextStyle(fontSize: 30)),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '护眼不是靠屏幕里的训练',
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              '减少近距离持续用眼，多到户外看远、让眼睛放松。想记录今天的户外时间，可以到“报告”页添一笔；App 不会给视力打分。',
-                            ),
-                            const SizedBox(height: 8),
-                            TextButton.icon(
-                              onPressed: () => onOpenTab(2),
-                              icon: const Icon(
-                                Icons.wb_sunny_outlined,
-                                size: 20,
-                              ),
-                              label: const Text('去记录户外时间'),
-                            ),
-                          ],
-                        ),
+                  children: [
+                    const Text(
+                      '减少近距离持续用眼，多到户外看远、让眼睛放松。想记录今天的户外时间，可以到“报告”页添一笔；App 不会给视力打分。',
+                    ),
+                    const SizedBox(height: 4),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: () => onOpenTab(2),
+                        icon: const Icon(Icons.wb_sunny_outlined, size: 20),
+                        label: const Text('去记录户外时间'),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -289,16 +263,12 @@ class _TodaySummaryCard extends StatelessWidget {
     required this.dailyMinutes,
     required this.plannedCount,
     required this.completedPlanned,
-    required this.outdoorToday,
-    required this.outdoorGoal,
   });
 
   final int minutes;
   final int dailyMinutes;
   final int plannedCount;
   final int completedPlanned;
-  final int outdoorToday;
-  final int? outdoorGoal;
 
   @override
   Widget build(BuildContext context) {
@@ -358,16 +328,10 @@ class _TodaySummaryCard extends StatelessWidget {
               valueColor: const AlwaysStoppedAnimation(Colors.white),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 7),
           Text(
-            outdoorGoal == null
-                ? '今日户外记录：$outdoorToday 分钟（记录为参考，不替代户外活动）'
-                : '今日户外记录：$outdoorToday / $outdoorGoal 分钟 · 户外看远、接触自然，也是护眼好习惯',
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 12,
-              height: 1.4,
-            ),
+            '今天的参考时长：$dailyMinutes 分钟 · 动一动，也记得休息',
+            style: const TextStyle(color: Colors.white70, fontSize: 12),
           ),
         ],
       ),
@@ -524,6 +488,111 @@ class _PlanCardState extends State<_PlanCard> {
     });
   }
 
+  Future<void> _openDetail() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SessionScreen(
+          controller: widget.controller,
+          activity: widget.item.activity,
+          previewOnly: true,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openOptions() async {
+    final activity = widget.item.activity;
+    final action = await showModalBottomSheet<_PlanAction>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      activity.title,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: '关闭',
+                    onPressed: () => Navigator.of(sheetContext).pop(),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                widget.item.reason,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.tune_rounded),
+                title: const Text('调整难度与口令'),
+                subtitle: Text('${_level.label} · ${_cue.label}'),
+                onTap: () => Navigator.of(sheetContext).pop(_PlanAction.tune),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.menu_book_rounded),
+                title: const Text('完整玩法与安全提示'),
+                onTap: () =>
+                    Navigator.of(sheetContext).pop(_PlanAction.preview),
+              ),
+              if (activity.canSolo)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.family_restroom_rounded),
+                  title: const Text('换成和家长一起'),
+                  onTap: () =>
+                      Navigator.of(sheetContext).pop(_PlanAction.family),
+                ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.swap_horiz_rounded),
+                title: const Text('今天先不玩这个'),
+                onTap: () => Navigator.of(sheetContext).pop(_PlanAction.skip),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (action == null || !mounted) return;
+    switch (action) {
+      case _PlanAction.tune:
+        await _tune();
+      case _PlanAction.preview:
+        await _openDetail();
+      case _PlanAction.family:
+        await _start(true);
+      case _PlanAction.skip:
+        await _skip();
+    }
+  }
+
+  Future<void> _skip() async {
+    final yes = await askConfirm(
+      context,
+      title: '今天先不玩“${widget.item.activity.title}”？',
+      message: '这个小项目会从今天的计划里换掉，你可以继续看其它推荐。换一个不代表做得不好。',
+      confirmLabel: '换一个',
+    );
+    if (!yes) return;
+    try {
+      await widget.controller.skipActivity(widget.item.activity);
+    } catch (error) {
+      if (mounted) showMessage(context, '$error');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final activity = widget.item.activity;
@@ -534,7 +603,6 @@ class _PlanCardState extends State<_PlanCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ActivityBadge(
                 iconName: activity.icon,
@@ -562,149 +630,55 @@ class _PlanCardState extends State<_PlanCard> {
                           ),
                       ],
                     ),
-                    const SizedBox(height: 5),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        TagPill(
-                          activity.primaryFms.label,
-                          color: softColorFor(activity.primaryFms),
-                        ),
-                        TagPill(
-                          '约 ${activity.estimatedMinutes} 分钟',
-                          color: const Color(0xFFFFF4DC),
-                        ),
-                        if (activity.equipmentLabel.isEmpty)
-                          const TagPill('徒手/日常物品', color: Color(0xFFF2EEF8))
-                        else
-                          TagPill('器材可看详情', color: const Color(0xFFF2EEF8)),
-                      ],
+                    const SizedBox(height: 4),
+                    Text(
+                      '${activity.categoryLabel} · 约 ${activity.estimatedMinutes} 分钟',
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            widget.item.reason,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            activity.howToPlay,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
           if (!done) ...[
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                const Text(
-                  '先调一调',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF65756E)),
-                ),
-                const SizedBox(width: 4),
-                TextButton.icon(
-                  onPressed: _starting ? null : _tune,
-                  icon: const Icon(Icons.tune_rounded, size: 18),
-                  label: Text(
-                    '${_level.label} · ${_cue.label}',
-                    style: const TextStyle(fontSize: 13),
-                  ),
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(0, 36),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    foregroundColor: kInk,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 14),
             Row(
               children: [
                 Expanded(
                   child: FilledButton.icon(
                     onPressed: _starting || !widget.enabled
                         ? null
-                        : () => _start(false),
+                        : () => _start(!activity.canSolo),
                     icon: const Icon(Icons.directions_run_rounded, size: 21),
-                    label: const Text('自己试试'),
+                    label: Text(activity.canSolo ? '自己试试' : '和家长一起'),
                   ),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _starting || !widget.enabled
-                        ? null
-                        : () => _start(true),
-                    icon: const Icon(Icons.family_restroom_rounded, size: 21),
-                    label: const Text('和家长一起'),
-                  ),
+                const SizedBox(width: 8),
+                OutlinedButton.icon(
+                  key: ValueKey('plan-options-${activity.id}'),
+                  onPressed: _starting ? null : _openOptions,
+                  icon: const Icon(Icons.tune_rounded, size: 19),
+                  label: const Text('详情'),
                 ),
               ],
             ),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 4,
-              children: [
-                TextButton(
-                  onPressed: _starting ? null : () => _openDetail(),
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(0, 40),
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                  ),
-                  child: const Text('看看安全提示与玩法'),
-                ),
-                TextButton(
-                  onPressed: _starting ? null : _skip,
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(0, 40),
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    foregroundColor: const Color(0xFF65756E),
-                  ),
-                  child: const Text('今天先不玩这个'),
-                ),
-              ],
+          ] else ...[
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: _openDetail,
+                icon: const Icon(Icons.menu_book_rounded, size: 19),
+                label: const Text('再看看玩法'),
+              ),
             ),
           ],
         ],
       ),
     );
   }
-
-  Future<void> _openDetail() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => SessionScreen(
-          controller: widget.controller,
-          activity: widget.item.activity,
-          previewOnly: true,
-        ),
-      ),
-    );
-  }
-
-  Future<void> _skip() async {
-    final yes = await askConfirm(
-      context,
-      title: '今天先不玩“${widget.item.activity.title}”？',
-      message: '这个小项目会从今天的计划里换掉，你可以继续看其它推荐。换一个不代表做得不好。',
-      confirmLabel: '换一个',
-    );
-    if (!yes) return;
-    try {
-      await widget.controller.skipActivity(widget.item.activity);
-    } catch (error) {
-      if (mounted) showMessage(context, '$error');
-    }
-  }
 }
+
+enum _PlanAction { tune, preview, family, skip }
 
 class _TuneSheet extends StatefulWidget {
   const _TuneSheet({required this.level, required this.cue});

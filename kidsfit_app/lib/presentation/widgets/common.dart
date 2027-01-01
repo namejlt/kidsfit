@@ -197,3 +197,59 @@ void showMessage(BuildContext context, String message) {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message)));
 }
+
+/// A quiet, collapsed-by-default details area. Essential actions stay outside;
+/// safety notes, evidence and options remain one tap away.
+class FoldCard extends StatelessWidget {
+  const FoldCard({
+    super.key,
+    required this.title,
+    required this.icon,
+    required this.children,
+    this.color,
+    this.subtitle,
+    this.initiallyExpanded = false,
+  });
+
+  final String title;
+  final IconData icon;
+  final List<Widget> children;
+  final Color? color;
+  final String? subtitle;
+  final bool initiallyExpanded;
+
+  @override
+  Widget build(BuildContext context) {
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: BorderSide.none,
+    );
+    return AppCard(
+      color: color ?? Colors.white,
+      padding: EdgeInsets.zero,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          key: key == null ? null : ValueKey('fold-${key.toString()}'),
+          initiallyExpanded: initiallyExpanded,
+          shape: shape,
+          collapsedShape: shape,
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          leading: Icon(icon, color: kGreen),
+          title: Text(title, style: Theme.of(context).textTheme.titleMedium),
+          subtitle: subtitle == null ? null : Text(subtitle!),
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: children,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -2,6 +2,86 @@ import 'dart:convert';
 
 import 'models.dart';
 
+/// 运动类别是给孩子看的“今天想怎么动”，FMS 标签仍保留用于计划平衡。
+class ActivityCategory {
+  const ActivityCategory({
+    required this.id,
+    required this.label,
+    required this.description,
+    required this.icon,
+  });
+
+  final String id;
+  final String label;
+  final String description;
+  final String icon;
+
+  factory ActivityCategory.fromJson(Map<String, Object?> json) =>
+      ActivityCategory(
+        id: json['id'] as String,
+        label: json['label'] as String,
+        description: json['description'] as String,
+        icon: json['icon'] as String,
+      );
+}
+
+const kDefaultActivityCategories = <ActivityCategory>[
+  ActivityCategory(
+    id: 'balance',
+    label: '平衡与稳定',
+    description: '在稳稳的身体上，练习重心和身体控制。',
+    icon: 'balance',
+  ),
+  ActivityCategory(
+    id: 'locomotion',
+    label: '移动与协调',
+    description: '走、跑、爬、跳，让身体移动到想去的地方。',
+    icon: 'directions_walk',
+  ),
+  ActivityCategory(
+    id: 'manipulation',
+    label: '操控与手眼',
+    description: '滚、拍、抛、接，练习手脚和眼睛一起工作。',
+    icon: 'sports_handball',
+  ),
+  ActivityCategory(
+    id: 'rhythm',
+    label: '节奏与律动',
+    description: '跟着节拍变换动作，感受身体的韵律。',
+    icon: 'music_note',
+  ),
+  ActivityCategory(
+    id: 'reaction',
+    label: '反应与变向',
+    description: '听信号、看示范，稳稳地停住或换方向。',
+    icon: 'bolt',
+  ),
+  ActivityCategory(
+    id: 'strength',
+    label: '力量与耐力',
+    description: '用自身体重做温和的抗阻和耐力练习。',
+    icon: 'fitness_center',
+  ),
+  ActivityCategory(
+    id: 'mobility',
+    label: '柔韧与放松',
+    description: '在舒服的范围内伸展、呼吸和慢下来。',
+    icon: 'self_improvement',
+  ),
+  ActivityCategory(
+    id: 'together',
+    label: '亲子合作',
+    description: '和家长一起配合完成的小挑战。',
+    icon: 'family_restroom',
+  ),
+];
+
+ActivityCategory activityCategoryById(String id) =>
+    kDefaultActivityCategories.firstWhere(
+      (category) => category.id == id,
+      orElse: () => kDefaultActivityCategories[1],
+    );
+
 class Activity {
   const Activity({
     required this.id,
@@ -36,6 +116,8 @@ class Activity {
     required this.sourceRefs,
     required this.reviewNote,
     required this.materialsLicense,
+    this.categoryId = 'locomotion',
+    this.categoryLabel = '移动与协调',
   });
 
   final String id;
@@ -70,6 +152,8 @@ class Activity {
   final List<String> sourceRefs;
   final String reviewNote;
   final String materialsLicense;
+  final String categoryId;
+  final String categoryLabel;
 
   FmsDomain get primaryFms => fmsTags.first;
 
@@ -100,6 +184,7 @@ class Activity {
 
   factory Activity.fromJson(Map<String, Object?> json) {
     final rawTags = (json['fmsTags'] as List<dynamic>).cast<String>();
+    final categoryId = json['categoryId'] as String? ?? 'locomotion';
     return Activity(
       id: json['id'] as String,
       version: json['version'] as int,
@@ -134,6 +219,10 @@ class Activity {
       sourceRefs: (json['sourceRefs'] as List<dynamic>).cast<String>(),
       reviewNote: json['reviewNote'] as String,
       materialsLicense: json['materialsLicense'] as String,
+      categoryId: categoryId,
+      categoryLabel:
+          json['categoryLabel'] as String? ??
+          activityCategoryById(categoryId).label,
     );
   }
 }
@@ -148,6 +237,7 @@ class ActivityCatalog {
     required this.validUntil,
     required this.note,
     required this.activities,
+    this.categories = kDefaultActivityCategories,
   });
 
   final int schemaVersion;
@@ -158,6 +248,7 @@ class ActivityCatalog {
   final String validUntil;
   final String note;
   final List<Activity> activities;
+  final List<ActivityCategory> categories;
 
   Activity byId(String id) =>
       activities.firstWhere((activity) => activity.id == id);
@@ -166,8 +257,14 @@ class ActivityCatalog {
       .where((activity) => activity.ageBand == band)
       .toList(growable: false);
 
+  ActivityCategory category(String id) => categories.firstWhere(
+    (category) => category.id == id,
+    orElse: () => activityCategoryById(id),
+  );
+
   static ActivityCatalog fromJsonString(String source) {
     final root = jsonDecode(source) as Map<String, dynamic>;
+    final rawCategories = root['categories'] as List<dynamic>?;
     return ActivityCatalog(
       schemaVersion: root['schemaVersion'] as int,
       packVersion: root['packVersion'] as String,
@@ -179,6 +276,14 @@ class ActivityCatalog {
       activities: (root['activities'] as List<dynamic>)
           .map((item) => Activity.fromJson(item as Map<String, Object?>))
           .toList(growable: false),
+      categories: rawCategories == null
+          ? kDefaultActivityCategories
+          : rawCategories
+                .map(
+                  (item) =>
+                      ActivityCategory.fromJson(item as Map<String, Object?>),
+                )
+                .toList(growable: false),
     );
   }
 }

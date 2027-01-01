@@ -1,0 +1,25 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#FFF9EF"
+    },
+    {
+      "name": "kidsfit_cream",
+      "value": "#FFF9EF"
+    },
+    {
+      "name": "kidsfit_green",
+      "value": "#147C67"
+    },
+    {
+      "name": "kidsfit_orange",
+      "value": "#FF8A45"
+    },
+    {
+      "name": "kidsfit_ink",
+      "value": "#24352F"
+    }
+  ]
+}
+

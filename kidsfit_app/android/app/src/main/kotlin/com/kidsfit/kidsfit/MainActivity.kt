@@ -2,6 +2,8 @@ package com.kidsfit.kidsfit
 
 import android.app.Activity
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.SoundPool
 import android.net.Uri
 import java.io.File
 import io.flutter.embedding.android.FlutterActivity
@@ -11,6 +13,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     companion object {
         private const val CHANNEL = "kidsfit/backup_documents"
+        private const val SOUND_CHANNEL = "kidsfit/sound"
         private const val PICK_BACKUP = 9101
         private const val SAVE_BACKUP = 9102
         private const val MAX_BACKUP_BYTES = 64L * 1024 * 1024
@@ -19,9 +22,42 @@ class MainActivity : FlutterActivity() {
     private var pendingPick: MethodChannel.Result? = null
     private var pendingSave: MethodChannel.Result? = null
     private var pendingSaveSource: File? = null
+    private var soundPool: SoundPool? = null
+    private val soundIds = mutableMapOf<String, Int>()
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val attributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_GAME)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        val pool = SoundPool.Builder()
+            .setMaxStreams(3)
+            .setAudioAttributes(attributes)
+            .build()
+        soundPool = pool
+        soundIds["start"] = pool.load(this, R.raw.kidsfit_start, 1)
+        soundIds["step"] = pool.load(this, R.raw.kidsfit_step, 1)
+        soundIds["finish"] = pool.load(this, R.raw.kidsfit_finish, 1)
+        soundIds["stop"] = pool.load(this, R.raw.kidsfit_stop, 1)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SOUND_CHANNEL).setMethodCallHandler { call, result ->
+            if (call.method != "play") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            val cue = call.argument<String>("cue")
+            val soundId = if (cue == null) null else soundIds[cue]
+            if (soundId == null) {
+                result.success(false)
+                return@setMethodCallHandler
+            }
+            try {
+                // Soft, short cues only. Failure to play must never block a workout.
+                result.success(pool.play(soundId, 0.72f, 0.72f, 1, 0, 1f) != 0)
+            } catch (_: Exception) {
+                result.success(false)
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "pickBackup" -> {
@@ -76,6 +112,13 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        soundPool?.release()
+        soundPool = null
+        soundIds.clear()
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     @Deprecated("FlutterActivity result bridge for the system document picker")

@@ -11,6 +11,7 @@ import '../domain/report_builder.dart';
 import '../services/family_backup.dart';
 import '../services/local_archive.dart';
 import '../services/parent_pin.dart';
+import '../services/sound_service.dart';
 
 const consentVersion = 'kidsfit-consent-v1';
 
@@ -22,9 +23,11 @@ class AppController extends ChangeNotifier {
     DateTime Function()? clock,
     PlanEngine? planEngine,
     ReportBuilder? reportBuilder,
+    SoundService? sounds,
   }) : _clock = clock ?? DateTime.now,
        _planEngine = planEngine ?? const PlanEngine(),
        _reportBuilder = reportBuilder ?? const ReportBuilder(),
+       _sounds = sounds ?? const PlatformSoundService(),
        _backup = FamilyBackupCodec(archive);
 
   final KidsFitStore store;
@@ -34,10 +37,12 @@ class AppController extends ChangeNotifier {
   final PlanEngine _planEngine;
   final ReportBuilder _reportBuilder;
   final FamilyBackupCodec _backup;
+  final SoundService _sounds;
 
   static const _pinKey = 'parent_pin_v1';
   static const _pinGuardKey = 'parent_pin_guard_v1';
   static const _activeChildKey = 'active_child_id';
+  static const _soundKey = 'sound_enabled_v1';
 
   bool _ready = false;
   String? bootstrapError;
@@ -55,6 +60,7 @@ class AppController extends ChangeNotifier {
   bool _parentPinConfigured = false;
   bool _parentUnlocked = false;
   int _idCounter = 0;
+  bool _soundEnabled = true;
 
   bool get ready => _ready;
   bool get needsOnboarding => _needsOnboarding;
@@ -71,6 +77,7 @@ class AppController extends ChangeNotifier {
   List<OutdoorLog> get outdoorLogs => _outdoorLogs;
   List<VisitRecord> get visits => _visits;
   Map<String, List<VisitAttachment>> get attachments => _attachments;
+  bool get soundEnabled => _soundEnabled;
   DateTime get now => _clock();
   // 注入时钟可让流程测试在同一时刻连续创建记录；序号后缀保证本地主键不碰撞。
   String _newId(String prefix, DateTime at) =>
@@ -92,6 +99,7 @@ class AppController extends ChangeNotifier {
 
   Future<void> initialize() async {
     try {
+      _soundEnabled = await store.readMeta(_soundKey) != 'false';
       final children = await store.children();
       _children = children;
       _parentPinConfigured = await store.readMeta(_pinKey) != null;
@@ -126,6 +134,23 @@ class AppController extends ChangeNotifier {
   void _requireParent() {
     if (!_parentUnlocked) {
       throw const FormatException('请先由家长解锁家长页。');
+    }
+  }
+
+  Future<void> setSoundEnabled(bool enabled) async {
+    if (_soundEnabled == enabled) return;
+    await store.writeMeta(_soundKey, enabled ? 'true' : 'false');
+    _soundEnabled = enabled;
+    notifyListeners();
+  }
+
+  /// Plays a short cue when enabled. Sound failures are always non-fatal.
+  Future<bool> playSound(SoundCue cue) async {
+    if (!_soundEnabled) return false;
+    try {
+      return await _sounds.play(cue);
+    } catch (_) {
+      return false;
     }
   }
 

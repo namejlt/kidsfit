@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "packVersion": "2026-12-29.1",
+  "packVersion": "2027-01-01.1",
   "reviewStatus": "owner_approved",
   "reviewer": "项目负责人（用户确认，非临床审查）",
-  "reviewDate": "2026-12-29",
-  "validUntil": "2027-12-28",
-  "note": "运动建议不能替代医疗评估或治疗。本数据由项目负责人确认，但不是临床审查；各项来源引用是通用证据或设计依据锚点，不代表该游戏的特异性效果或个体效果保证。请按孩子当天状态选择活动，特殊健康状况请先咨询专业人员。",
+  "reviewDate": "2027-01-01",
+  "validUntil": "2027-12-31",
+  "note": "运动建议不能替代医疗评估或治疗。本数据由项目负责人确认，不是临床或专业团队审查。动作参考 WHO、美国 HHS、英国 NHS、SHAPE America 与美国儿科学会的公开指南、教学标准或科普资料，仅作一般活动量、活动类型与技能学习范围的背景，由项目按年龄与安全原则改编；这些来源不代表对每个自编游戏的单项疗效验证或具名专家签核。请按孩子当天状态选择活动，特殊健康状况请先咨询专业人员。",
   "activities": [
     {
       "id": "KF-CO-01",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "红绿灯小司机",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -53,12 +53,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "reaction",
+      "categoryLabel": "反应与变向"
     },
     {
       "id": "KF-CO-02",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "影子动物走",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -102,12 +104,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "locomotion",
+      "categoryLabel": "移动与协调"
     },
     {
       "id": "KF-CO-03",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "窄窄平衡线",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -153,12 +157,14 @@
       ],
       "fmsPrimary": "稳定",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "balance",
+      "categoryLabel": "平衡与稳定"
     },
     {
       "id": "KF-CO-04",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "软球滚一滚",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -202,12 +208,14 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
     },
     {
       "id": "KF-CO-05",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "丝巾飘一飘",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -249,12 +257,14 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
     },
     {
       "id": "KF-CO-06",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "沙包进软筐",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -296,12 +306,14 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
     },
     {
       "id": "KF-CO-07",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "手印脚印小路",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -346,12 +358,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "locomotion",
+      "categoryLabel": "移动与协调"
     },
     {
       "id": "KF-CO-08",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "鼓点走停",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -394,12 +408,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "rhythm",
+      "categoryLabel": "节奏与律动"
     },
     {
       "id": "KF-CO-09",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "小搬运工",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -445,12 +461,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "strength",
+      "categoryLabel": "力量与耐力"
     },
     {
       "id": "KF-CO-10",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "小手碰碰乐",
       "ageBand": "3-5",
       "estimatedMinutes": 4,
@@ -492,12 +510,14 @@
       ],
       "fmsPrimary": "稳定",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "together",
+      "categoryLabel": "亲子合作"
     },
     {
       "id": "KF-CO-11",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "拍球—接球小搭档",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -538,12 +558,14 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
     },
     {
       "id": "KF-CO-12",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "左右手交替拍球",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -586,12 +608,14 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
     },
     {
       "id": "KF-CO-13",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "交叉小触碰",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -634,12 +658,14 @@
       ],
       "fmsPrimary": "稳定",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "reaction",
+      "categoryLabel": "反应与变向"
     },
     {
       "id": "KF-CO-14",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "单脚小树接丝巾",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -685,12 +711,14 @@
       ],
       "fmsPrimary": "稳定",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "balance",
+      "categoryLabel": "平衡与稳定"
     },
     {
       "id": "KF-CO-15",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "绕杯控软球",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -735,12 +763,14 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
     },
     {
       "id": "KF-CO-16",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "格子停一停",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -785,12 +815,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "balance",
+      "categoryLabel": "平衡与稳定"
     },
     {
       "id": "KF-CO-17",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "侧向滑步摸标志",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -835,12 +867,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "locomotion",
+      "categoryLabel": "移动与协调"
     },
     {
       "id": "KF-CO-18",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "照镜子",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -883,12 +917,14 @@
       ],
       "fmsPrimary": "稳定",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "together",
+      "categoryLabel": "亲子合作"
     },
     {
       "id": "KF-CO-19",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "软球抛接小搭档",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -929,12 +965,14 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
     },
     {
       "id": "KF-CO-20",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "四拍节奏脚步",
       "ageBand": "6-8",
       "estimatedMinutes": 5,
@@ -977,12 +1015,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "rhythm",
+      "categoryLabel": "节奏与律动"
     },
     {
       "id": "KF-CO-21",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "之字变向走走",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1026,12 +1066,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "reaction",
+      "categoryLabel": "反应与变向"
     },
     {
       "id": "KF-CO-22",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "短绳节奏（可选，不计数）",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1075,12 +1117,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "rhythm",
+      "categoryLabel": "节奏与律动"
     },
     {
       "id": "KF-CO-23",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "侧向交叉步走",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1124,12 +1168,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "locomotion",
+      "categoryLabel": "移动与协调"
     },
     {
       "id": "KF-CO-24",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "单脚平衡传软球",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1173,12 +1219,14 @@
       ],
       "fmsPrimary": "稳定",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "balance",
+      "categoryLabel": "平衡与稳定"
     },
     {
       "id": "KF-CO-25",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "双丝巾交替接",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1221,12 +1269,14 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
     },
     {
       "id": "KF-CO-26",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "四足爬行绕小弯",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1271,12 +1321,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "strength",
+      "categoryLabel": "力量与耐力"
     },
     {
       "id": "KF-CO-27",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "反向小口令",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1318,12 +1370,14 @@
       ],
       "fmsPrimary": "稳定",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "reaction",
+      "categoryLabel": "反应与变向"
     },
     {
       "id": "KF-CO-28",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "脚背/脚内侧控软球",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1367,12 +1421,14 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
     },
     {
       "id": "KF-CO-29",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "家庭节奏小创作",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1416,12 +1472,14 @@
       ],
       "fmsPrimary": "移动",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "rhythm",
+      "categoryLabel": "节奏与律动"
     },
     {
       "id": "KF-CO-30",
       "version": 1,
-      "status": "reviewed",
+      "status": "owner_approved",
       "title": "持勺运软物",
       "ageBand": "9-12",
       "estimatedMinutes": 6,
@@ -1469,7 +1527,1304 @@
       ],
       "fmsPrimary": "操控",
       "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
-      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。"
+      "reviewNote": "项目负责人确认已审核；本数据不包含具名儿科或运动医学专家签核。特殊健康状况请先咨询专业人员。",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼"
+    },
+    {
+      "id": "KF-CO-31",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小树苗单脚站",
+      "ageBand": "3-5",
+      "categoryId": "balance",
+      "categoryLabel": "平衡与稳定",
+      "estimatedMinutes": 4,
+      "icon": "park",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C4"
+      ],
+      "fmsTags": [
+        "稳定",
+        "移动"
+      ],
+      "equipment": [
+        "防滑地面（或瑜伽垫）",
+        "稳固椅背或家长的手"
+      ],
+      "equipmentAlternative": "没有垫子也可在防滑地面进行；椅子只作扶靠，不攀爬。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子双手轻轻扶墙或成人手，慢慢抬起一只脚离开地面，像小树苗一样站 3 秒，再换另一只脚。",
+      "steps": [
+        "找一块防滑的地方，成人站在孩子旁边。",
+        "双手轻扶，慢慢抬起一只脚，能站多久就站多久。",
+        "轻轻把脚放回地面，换另一只脚。"
+      ],
+      "lowerStep": "手扶着不抬脚，只练习把身体重心移到一只脚上。",
+      "progressStep": "双手离开支撑，站稳 5–8 秒，再轻轻换脚。",
+      "safety": "选择防滑地面和宽松空间；只抬到舒服高度，不拉脚腕；椅子必须稳固，成人全程在旁，避免孩子单脚旋转或推挤。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "具体游戏规则：项目原创改编；平衡与基本动作技能练习：参照 WHO 幼儿活动建议与 SHAPE America 基本动作技能教学标准。",
+      "evidenceBoundary": "WHO 2019 鼓励 3–4 岁儿童每天进行多种强度的身体活动；SHAPE America 将平衡列为基本动作技能学习内容。以上是一般活动与教学背景，不是单脚站能提高某项成绩的疗效证据。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age》(2019)：https://www.who.int/publications/i/item/9789241550536",
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-32",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小熊爬爬停停",
+      "ageBand": "3-5",
+      "categoryId": "locomotion",
+      "categoryLabel": "移动与协调",
+      "estimatedMinutes": 5,
+      "icon": "pets",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "防滑软垫",
+        "两个软玩具作起点终点"
+      ],
+      "equipmentAlternative": "没有垫子时，可选防滑、无障碍的木地板，先用手膝爬行；不要在地毯边角或光滑瓷砖上快速爬。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 2,
+      "soundLevel": "中等声音（轻爬）",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子双手双膝着地，像小熊一样向前爬 2–3 米，到软玩具处停稳，再慢慢站起来。",
+      "steps": [
+        "在软垫上双手双膝着地，手腕在肩膀下方。",
+        "慢慢向前爬 2–3 米，到软玩具处停稳。",
+        "慢慢站起来，甩甩手，休息一下再玩。"
+      ],
+      "lowerStep": "只爬 1 米，或原地手膝支撑 3 秒，成人陪在旁边。",
+      "progressStep": "尝试手脚着地（不碰膝盖）向前爬 2–3 米，累了立刻回到手膝爬。",
+      "safety": "手腕或膝盖不适不做；清空路线并用软垫保护，不做快速爬或从高处跳下；成人靠近看护，避免头部相撞。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "具体游戏规则：项目原创改编；爬行等基本移动技能：参照 WHO 幼儿活动建议与 SHAPE America 基本动作技能教学标准。",
+      "evidenceBoundary": "爬行是幼儿基本动作学习的一部分；WHO 2019 鼓励多样化身体活动，但不能据此声称本游戏可治疗发育问题，它不是发育筛查或治疗方案。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age》(2019)：https://www.who.int/publications/i/item/9789241550536",
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-33",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "大球滚进小城门",
+      "ageBand": "3-5",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼",
+      "estimatedMinutes": 4,
+      "icon": "sports_volleyball",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "操控",
+        "稳定"
+      ],
+      "equipment": [
+        "直径 20–30 厘米的轻软球",
+        "两条胶带或两个软标志"
+      ],
+      "equipmentAlternative": "用抱枕或揉软的旧毛巾卷代替也可以，但要用更近的距离和更大的目标。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子双手放在大软球上，从 1 米线后把球稳稳推向地上的“小城门”，球停下后走过去捡回。",
+      "steps": [
+        "用胶带在地上贴一个 40–60 厘米宽的小城门。",
+        "双手放在大软球两侧，从 1 米外轻轻向前推。",
+        "球停下后慢慢走过去捡回，再看一眼是否碰到城门。"
+      ],
+      "lowerStep": "距离缩到半米，城门加宽到 60 厘米；牵手一起推也行。",
+      "progressStep": "推到 1.5–2 米外的窄一点城门，再尝试左右手交替轻推。",
+      "safety": "软球不要充气过硬；路线无台阶和尖角，捡球时先看周围，不朝人脸推球；不要让孩子在斜坡或楼梯旁玩。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "具体游戏规则：项目原创改编；物体控制技能（滚球、方向控制）：参照 SHAPE America 基本动作技能教学标准；活动背景为 HHS 3–5 岁主动游戏建议。",
+      "evidenceBoundary": "练习滚球方向有教学合理性；指南与教学标准只提供一般背景，不能据此保证手眼协调分数或学习表现提升。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/",
+        "美国 HHS《Physical Activity Guidelines for Americans》第 2 版：https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-34",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小雨点拍拍手",
+      "ageBand": "3-5",
+      "categoryId": "rhythm",
+      "categoryLabel": "节奏与律动",
+      "estimatedMinutes": 4,
+      "icon": "graphic_eq",
+      "primaryCoordination": "C5",
+      "secondaryCoordination": [
+        "C4"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定",
+        "操控"
+      ],
+      "equipment": [
+        "无需器材"
+      ],
+      "equipmentAlternative": "不需要替代器材，徒手拍手和踏脚即可。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "中等声音（可改轻声拍手）",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人慢慢念“小雨点，拍拍手；小雨点，踏踏脚”，孩子跟着节拍拍两下、踏两下，最后一句“雨停啦”时停住。",
+      "steps": [
+        "听成人说“小雨点，拍拍手”，你轻轻拍两下手。",
+        "听到“小雨点，踏踏脚”，你慢慢踏两下脚。",
+        "听到“雨停啦”，就停下来像小雕像一样。"
+      ],
+      "lowerStep": "只跟拍手一个动作，成人放慢并拉着孩子的手一起拍。",
+      "progressStep": "加入“拍拍膝盖”“拍拍肩膀”，或把两拍换成三拍，仍以孩子能跟上为准。",
+      "safety": "拍手轻拍即可；地面防滑，踏脚别太用力或跳到家具旁；孩子跟不上就放慢，不催不纠正到哭。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "节拍模仿与动作转换：项目经验性设计；3–5 岁多样身体活动背景参照 WHO 2019 一般建议。",
+      "evidenceBoundary": "跟节拍拍手是常见早期律动活动，对特定认知或协调结果的直接效果证据不足；WHO 只提供一般身体活动背景。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age》(2019)：https://www.who.int/publications/i/item/9789241550536",
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-35",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小铃铛在哪里",
+      "ageBand": "3-5",
+      "categoryId": "reaction",
+      "categoryLabel": "反应与变向",
+      "estimatedMinutes": 4,
+      "icon": "record_voice_over",
+      "primaryCoordination": "C6",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "小铃铛或能安全摇响的带盖容器"
+      ],
+      "equipmentAlternative": "没有铃铛可让成人轻声拍手、轻声叫孩子名字，不要使用过响或尖锐声音。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 2,
+      "soundLevel": "中等声音（可用轻声）",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人站在孩子前方约 1–2 米，轻轻摇铃；孩子听到声音后慢慢朝声音走，铃声一停就停住，再换成人位置。",
+      "steps": [
+        "先看看成人在哪儿，听到轻轻的铃声再出发。",
+        "听到铃声就慢慢朝声音走，声音停下你也停住。",
+        "站定时看看成人，下一轮再换个方向。"
+      ],
+      "lowerStep": "只用两个固定位置（左、右），孩子可以牵着成人的手走近。",
+      "progressStep": "加入“上面/下面”两个高度或三次停走，但成人不出其不意大声吓孩子。",
+      "safety": "在安静、地面平整的空间；成人不从背后突然响铃；声音轻柔，避免贴近耳朵；不蒙眼、不追逐奔跑。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "听信号反应与空间定向：项目经验性设计；幼儿活动多样性背景参照 WHO 2019 一般建议。",
+      "evidenceBoundary": "听觉信号游戏属经验性设计，不能声称能提高注意力或听觉分辨力的诊断性效果；WHO 不提供该游戏的疗效推荐。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age》(2019)：https://www.who.int/publications/i/item/9789241550536",
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-36",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小推车推推墙",
+      "ageBand": "3-5",
+      "categoryId": "strength",
+      "categoryLabel": "力量与耐力",
+      "estimatedMinutes": 4,
+      "icon": "pan_tool",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "稳定",
+        "操控"
+      ],
+      "equipment": [
+        "平整坚固的墙",
+        "防滑地面"
+      ],
+      "equipmentAlternative": "可在稳定的门板或承重墙前进行；不要用柜子、玻璃门、活动隔断或任何会倒的物体。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子面对墙站好，双手张开放在胸口高度的墙上，像小熊推车一样慢慢把身体靠近墙再轻轻推回，做 3 次就休息。",
+      "steps": [
+        "双脚站稳，离墙一小步，双手轻放墙面。",
+        "手肘稍微弯曲，身体像小推车一样慢慢靠近再推回。",
+        "做 3 次后甩甩手、休息一下。"
+      ],
+      "lowerStep": "只做 1–2 次，或者坐着用双手向前推一条干净柔软的毛巾。",
+      "progressStep": "在成人保护下做 4–5 次，动作仍然慢而稳；不追求俯卧撑姿势。",
+      "safety": "只用手掌推承重墙，不从高处跳落；手肘不锁死，腰背不塌；成人靠近保护，孩子说累或手腕不适立即停止。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "小推车推墙：项目将温和抗阻改编成游戏的实施设计；3–5 岁以游戏化、短时、多样为宜（WHO 2019）。",
+      "evidenceBoundary": "WHO（5–17 岁）和 HHS（6–17 岁）建议每周至少 3 天肌肉骨骼强化；3–4 岁尚无单独的每周抗阻剂量标准。本游戏只做低剂量尝试，不是该年龄段的指南剂量推荐。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age》(2019)：https://www.who.int/publications/i/item/9789241550536",
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128",
+        "美国 HHS《Physical Activity Guidelines for Americans》第 2 版：https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf",
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-37",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小猫伸伸懒腰",
+      "ageBand": "3-5",
+      "categoryId": "mobility",
+      "categoryLabel": "柔韧与放松",
+      "estimatedMinutes": 4,
+      "icon": "air",
+      "primaryCoordination": "C4",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "稳定",
+        "移动"
+      ],
+      "equipment": [
+        "瑜伽垫或防滑地面"
+      ],
+      "equipmentAlternative": "没有垫子可在防滑地毯上进行；不要在床上或软沙发做，成人在旁。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 1,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子手膝着地，听成人慢慢说“小猫拱背—抬头”，跟着把背轻轻拱起再放平，做 3–4 次，动作像伸懒腰一样慢。",
+      "steps": [
+        "手膝着地，手掌在肩膀下方，膝盖在髋部下方，不舒服就坐下。",
+        "吸气时轻轻放平背部，呼气时像小猫一样慢慢拱起。",
+        "做 3–4 次，最后坐在脚跟上，慢慢呼吸。"
+      ],
+      "lowerStep": "坐着做：双手抱膝轻轻低头再放松，或只做“双手向上伸”的伸展。",
+      "progressStep": "动作保持不变，配合成人数“吸—呼”慢做 4–5 次；不做大幅度转圈或压背。",
+      "safety": "在舒服范围活动，不压头、不强行摸脚；手腕不适就坐起；不在饭后立刻做腹部挤压动作；成人不按压孩子背部。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "有限证据/研究阶段",
+      "designLabel": "温和活动度与呼吸放松：依据儿童运动教学中的常见做法；直接效果证据有限。",
+      "evidenceBoundary": "轻柔活动可能带来短时舒适感，但不能替代物理治疗或治疗疼痛、脊柱问题；NHS 幼儿活动页只作一般身体活动背景，未推荐本拉伸游戏治疗任何疾病。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "英国 NHS《Physical activity guidelines for children under 5 years》：https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-children-under-five-years/",
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-38",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "大毛巾摇摇船",
+      "ageBand": "3-5",
+      "categoryId": "together",
+      "categoryLabel": "亲子合作",
+      "estimatedMinutes": 4,
+      "icon": "family_restroom",
+      "primaryCoordination": "C4",
+      "secondaryCoordination": [
+        "C2"
+      ],
+      "fmsTags": [
+        "操控",
+        "稳定"
+      ],
+      "equipment": [
+        "大浴巾或薄毯",
+        "一个轻软球或毛绒玩具"
+      ],
+      "equipmentAlternative": "没有球可用轻软毛巾卷；毛巾由成人握住两端，确保不遮住孩子口鼻。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "有语言口令",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人和孩子各抓住大毛巾的两端，把轻软球放在中间；两人一起慢慢向左、向右摇，让小球在毛巾上轻轻滚动，尽量不掉下去。",
+      "steps": [
+        "成人和孩子面对面或并排坐好，各抓毛巾两端，球放中间。",
+        "一起说“左—右”，慢慢地同步移动，让球在中间滚。",
+        "球掉了没关系，捡起来喝口水再试。"
+      ],
+      "lowerStep": "成人托住大部分重量，孩子只抓一角，坐着轻摇 2–3 次。",
+      "progressStep": "一起把毛巾轻轻抬起再放低，或慢慢数“1、2、3、4”换方向；不抛起孩子或球。",
+      "safety": "全程成人陪同；毛巾远离口鼻和颈部，不遮盖婴幼儿脸；球要轻软，不抛高；坐稳或站定时再做，避免拉着毛巾奔跑。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "亲子互动与物体控制合作：项目经验性设计；幼儿身体活动多样性背景参照 WHO 2019 一般建议。",
+      "evidenceBoundary": "共同游戏可能促进亲子互动，但对特定动作技能的独立效果证据有限；WHO 只提供一般身体活动背景，不是合作游戏的特异疗效证据。",
+      "canSolo": false,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age》(2019)：https://www.who.int/publications/i/item/9789241550536",
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-39",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "脚尖脚跟走窄线",
+      "ageBand": "6-8",
+      "categoryId": "balance",
+      "categoryLabel": "平衡与稳定",
+      "estimatedMinutes": 5,
+      "icon": "linear_scale",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "稳定",
+        "移动"
+      ],
+      "equipment": [
+        "彩色美纹纸或软绳 3–4 米",
+        "防滑地面"
+      ],
+      "equipmentAlternative": "用两块地垫边缘或地板接缝作“窄路”；不要用易打滑的绳子或光滑瓷砖。",
+      "skipReason": null,
+      "lengthMeters": 4,
+      "widthMeters": 1,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "地上贴一条 3–4 米长的“窄桥”，孩子从一个端点出发，脚跟轻轻碰脚尖向前走，眼睛看前方，走到终点再停稳转身走回。",
+      "steps": [
+        "先看清窄桥和终点，周围留出空位。",
+        "脚跟轻轻碰脚尖，一步一步慢慢向前走，眼睛看前方。",
+        "到终点停稳，再慢慢转身走回起点。"
+      ],
+      "lowerStep": "沿普通直线走，不要求脚跟碰脚尖，双臂可以张开，成人牵手同行。",
+      "progressStep": "把窄桥中间放一个软标志，走到那里停 2 秒再继续；不追速度。",
+      "safety": "用低粘性胶带，用完及时清理；地面要干燥防滑；孩子注意力不集中或跑动时暂停；不要在马路边或湿滑瓷砖上玩。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "基本动作技能：动态平衡与姿势控制；参照 SHAPE America 动作技能教学标准，一般身体活动背景参照 WHO。",
+      "evidenceBoundary": "窄线行走可练习动态平衡，但不能预测或保证运动成绩、注意力或跌倒风险下降。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/",
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-40",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小螃蟹侧走搬运",
+      "ageBand": "6-8",
+      "categoryId": "locomotion",
+      "categoryLabel": "移动与协调",
+      "estimatedMinutes": 5,
+      "icon": "pets",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "软豆袋或小玩偶",
+        "两个软标志",
+        "3–4 米平整路线"
+      ],
+      "equipmentAlternative": "用软坐垫或胶带作标志；没有豆袋可用轻软毛巾卷代替。",
+      "skipReason": null,
+      "lengthMeters": 4,
+      "widthMeters": 2,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子双臂向两侧打开，像小螃蟹一样用侧向小步从起点走到 3–4 米外的标志处，手里抱着软豆袋，到站后放好再走回来。",
+      "steps": [
+        "双脚分开，膝盖微弯，手臂向两侧打开。",
+        "侧向迈一小步，另一只脚跟上，不交叉、不跳，慢慢走到标志处。",
+        "把软豆袋放好，停稳后侧着走回起点。"
+      ],
+      "lowerStep": "侧向走 1–2 米，不拿东西，成人牵一只手带方向。",
+      "progressStep": "加入两个标志绕“Z”字侧走，或换另一侧领先；速度宁可慢，动作要稳。",
+      "safety": "路线干燥无障碍；双手张开时留意旁边家具；不做侧向快速跑或急停；豆袋不要太重。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "基本动作技能：侧向移动与身体控制；参照 SHAPE America 动作技能教学标准，一般身体活动背景参照 WHO。",
+      "evidenceBoundary": "身体活动指南支持发展多种移动技能；侧向走对特定运动表现的效果仍需专项训练证据，本游戏属于教学背景而非疗效证明。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/",
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-41",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "双手过头抛软球",
+      "ageBand": "6-8",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼",
+      "estimatedMinutes": 5,
+      "icon": "inbox",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "操控",
+        "移动"
+      ],
+      "equipment": [
+        "轻软球或软排球",
+        "软筐或大软标志（可选）"
+      ],
+      "equipmentAlternative": "没有软球可用卷好的袜子或轻沙包，仍用双手过头抛，目标用软垫代替。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 2,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子面对成人站在约 2 米处，双手把软球举到头的后上方，像小树向上长一样把球向前抛出，成人用双手接住，掉了也没关系。",
+      "steps": [
+        "双手捧球举到头的后上方，手臂像小树向上伸。",
+        "向前迈一小步，把球轻轻向前上方抛出。",
+        "成人接住后递回，掉了就捡起来再试。"
+      ],
+      "lowerStep": "距离缩短到 1 米，逐步从胸前双手推球过渡到过头抛，成人把球轻轻递到孩子手里。",
+      "progressStep": "向墙上的大软标志或软筐投 5 次，成功 1–2 次即可；不要求远度。",
+      "safety": "用轻软球，不朝人脸或后脑抛；抛接前看清周围；成人接球时不上前抢；肩部疼痛停止。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "物体控制技能：双手过头抛；参照 SHAPE America 动作技能教学标准，一般身体活动背景参照 WHO。",
+      "evidenceBoundary": "抛接练习属于技能学习，不等于能提高学业成绩；投远距离和准确度需要长期练习。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/",
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-42",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "八拍节奏变变变",
+      "ageBand": "6-8",
+      "categoryId": "rhythm",
+      "categoryLabel": "节奏与律动",
+      "estimatedMinutes": 5,
+      "icon": "queue_music",
+      "primaryCoordination": "C5",
+      "secondaryCoordination": [
+        "C4"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "无需器材"
+      ],
+      "equipmentAlternative": "徒手即可，成人拍腿或轻声口令代替拍手。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "中等声音（可改轻声拍手）",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "先约定四拍动作：1–2 拍原地踏步，3–4 拍拍手两下；成人慢慢数拍子，孩子跟着做，最后两拍一起停住。",
+      "steps": [
+        "先慢慢学 1–2 拍踏步、3–4 拍拍手。",
+        "成人用稳定的速度数“1、2、3、4”，孩子跟着做。",
+        "第 5–6 拍停下像小雕像，熟悉后再接着下一轮。"
+      ],
+      "lowerStep": "只做两拍：拍手—拍手，或踏步—停住，成人一起做。",
+      "progressStep": "换成“踏、拍、拍、停”或左右方向变化，连贯做两轮；不追加速度。",
+      "safety": "清空周围家具，跳跃只限小幅度；拍手不拍别人；孩子出现沮丧就减到两拍并休息。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "节拍模仿、动作序列与抑制控制：经验性设计；多样身体活动：依据 WHO 与 HHS 指南。",
+      "evidenceBoundary": "节奏游戏对协调和注意的可能益处仍属间接证据，不能当作注意力训练或治疗。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128",
+        "美国 HHS《Physical Activity Guidelines for Americans》第 2 版：https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-43",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "听拍手换方向",
+      "ageBand": "6-8",
+      "categoryId": "reaction",
+      "categoryLabel": "反应与变向",
+      "estimatedMinutes": 5,
+      "icon": "swap_calls",
+      "primaryCoordination": "C6",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "无需器材"
+      ],
+      "equipmentAlternative": "可改用轻拍腿或成人说“走/换/停”，不要用刺耳哨声。",
+      "skipReason": null,
+      "lengthMeters": 4,
+      "widthMeters": 2,
+      "soundLevel": "有语言口令",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子沿直线慢走，成人拍一下手表示“继续走”，拍两下手表示“转身往回走”，轻声说“停”就站定。",
+      "steps": [
+        "先听成人示范：拍一下是继续走，拍两下是转身。",
+        "沿直线慢慢走，听到信号再做动作。",
+        "听到“停”就站定；想继续时等下一个信号。"
+      ],
+      "lowerStep": "只用“走”和“停”两个信号，成人陪走并提前示范。",
+      "progressStep": "加入“换一只脚先走”或“侧向走”信号，每次只增加一个变化。",
+      "safety": "只走不跑，线路无门槛和家具；成人不在孩子背后突然出声；孩子转身时放慢；环境不要嘈杂到听不清。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "听觉信号辨认、动作抑制与方向转换：经验性设计；反应类活动教学常见做法。",
+      "evidenceBoundary": "反应训练研究质量参差，不能保证提高专注力、球类表现或学业。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128",
+        "SHAPE America《National PE Standards》与基本动作技能学习重点：https://www.shapeamerica.org/standards/pe/"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-44",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "推墙小山",
+      "ageBand": "6-8",
+      "categoryId": "strength",
+      "categoryLabel": "力量与耐力",
+      "estimatedMinutes": 5,
+      "icon": "sports_gymnastics",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "稳定",
+        "移动"
+      ],
+      "equipment": [
+        "平整坚固的墙",
+        "防滑地面"
+      ],
+      "equipmentAlternative": "确认墙面坚固后可用稳定门板；不要用柜子、玻璃、镜子或活动隔断。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子面对墙站一臂远，双手在肩膀高度推墙，双脚后退半步，身体从头到脚保持一条直线，慢慢弯肘靠近墙再推回，做 4–6 次就休息。",
+      "steps": [
+        "面对坚固的墙站好，双手放在肩膀高度。",
+        "双脚后退半步，身体像小山一样直，慢慢弯肘靠近墙再推回。",
+        "做 4–6 次后站起来走一走、甩甩手。"
+      ],
+      "lowerStep": "离墙更近一些，只做 3 次；或坐着做双手向前推毛巾。",
+      "progressStep": "做 6–8 次慢速，膝盖可微弯，但不塌腰；能标准做再逐步增加，不追数量。",
+      "safety": "必须确认墙面坚固、无挂画或玻璃，地面防滑；手肘不锁死，手腕不疼；成人看护，不屏气用力，不在疲劳时继续。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "专业指南支持（非单项疗效验证）",
+      "designLabel": "游戏化自重抗阻：依据 WHO（5–17 岁）与 HHS（6–17 岁）每周至少 3 天肌肉骨骼强化活动建议。",
+      "evidenceBoundary": "WHO（5–17 岁）和 HHS（6–17 岁）建议每周至少 3 天肌肉骨骼强化；本游戏是低剂量入门尝试，不是体能测试或处方。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128",
+        "美国 HHS《Physical Activity Guidelines for Americans》第 2 版：https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-45",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小树枝伸伸腰",
+      "ageBand": "6-8",
+      "categoryId": "mobility",
+      "categoryLabel": "柔韧与放松",
+      "estimatedMinutes": 4,
+      "icon": "park",
+      "primaryCoordination": "C4",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "稳定",
+        "移动"
+      ],
+      "equipment": [
+        "防滑地面",
+        "可选瑜伽垫"
+      ],
+      "equipmentAlternative": "无垫子可在干燥防滑地板进行，穿袜时先确认不滑。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 1,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子双脚稳稳分开站立，吸气时双手像树枝一样向上伸，呼气时身体轻轻向一侧弯，停两个呼吸后回正，再换另一边。",
+      "steps": [
+        "双脚稳稳分开站好，膝盖放松不锁死。",
+        "吸气时双手向上伸，像小树枝长高。",
+        "呼气时轻轻向一边弯，停两个呼吸再慢慢回正，换另一边。"
+      ],
+      "lowerStep": "坐着伸懒腰：双手交叉向上举，再轻轻放下，不侧弯。",
+      "progressStep": "站姿向两侧各停 3–4 个慢呼吸，动作仍然轻柔；不弹震、不憋气。",
+      "safety": "在舒服范围伸展，不后仰、不屏气；头晕或腰肩疼痛立即停止；有脊柱或关节疾病先咨询专业人员，成人不压孩子身体。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "有限证据/研究阶段",
+      "designLabel": "温和活动度、呼吸与放松：常见儿童身体活动教学组成；直接疗效证据有限。",
+      "evidenceBoundary": "拉伸可带来短时舒适与活动范围变化，但延长拉伸或矫正姿势的承诺证据不足；NHS 页面仅作一般活动背景，不能证明本动作的疗效。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "英国 NHS《Physical activity guidelines for children and young people》：https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-children-and-young-people/",
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-46",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "镜子动作猜猜猜",
+      "ageBand": "6-8",
+      "categoryId": "together",
+      "categoryLabel": "亲子合作",
+      "estimatedMinutes": 5,
+      "icon": "family_restroom",
+      "primaryCoordination": "C4",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "稳定",
+        "操控"
+      ],
+      "equipment": [
+        "无需器材"
+      ],
+      "equipmentAlternative": "无需替代，徒手即可。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "有语言口令",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "两人面对面，一人当“小镜子”慢慢做一个动作（如举一只手、单脚站或摸膝盖），另一人照样子跟着做，然后交换角色，不评分。",
+      "steps": [
+        "面对面站好，说好谁先当动作小老师。",
+        "小老师慢慢做一个动作，镜子跟着做。",
+        "交换角色，想不出动作可以重复刚才喜欢的。"
+      ],
+      "lowerStep": "只模仿一个大动作，成人牵手一起完成或只用上半身。",
+      "progressStep": "做两个连续动作让镜子照做，或让动作小老师慢慢变化动作；确保安全。",
+      "safety": "选择原地、不易跌倒的动作；不做推拉、托举和快速旋转；周围留出空间；成人不强迫害羞的孩子表演。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "亲子模仿、动作记忆与轮流合作：经验性设计。",
+      "evidenceBoundary": "模仿游戏支持互动和动作体验，但对特定运动能力或社交技能的长期效果证据有限。",
+      "canSolo": false,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128",
+        "美国儿科学会 HealthyChildren.org《Encouraging Your Child to be Physically Active》：https://www.healthychildren.org/English/healthy-living/fitness/Pages/Encouraging-Your-Child-to-be-Physically-Active.aspx"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-47",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "单脚写数字",
+      "ageBand": "9-12",
+      "categoryId": "balance",
+      "categoryLabel": "平衡与稳定",
+      "estimatedMinutes": 4,
+      "icon": "balance",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C4"
+      ],
+      "fmsTags": [
+        "稳定",
+        "操控"
+      ],
+      "equipment": [
+        "无需器材",
+        "可选一块小地垫"
+      ],
+      "equipmentAlternative": "无需器材；若单脚不稳，扶墙或用脚尖点地保持平衡。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子单脚站稳，用抬起的那只脚在空中慢慢“写”出 1、2、3，支撑脚不移动；写完三个数字或站不稳就换脚。",
+      "steps": [
+        "找一块空位，旁边有墙或稳固椅背可扶。",
+        "单脚站稳，用另一只脚在空中慢慢写数字。",
+        "写完三个数字或站不稳，就轻轻放下脚换边。"
+      ],
+      "lowerStep": "扶着墙，单脚只画一条横线或一个圆圈，另一只脚可随时点地。",
+      "progressStep": "用支撑脚站得稳一些，在空中写 3 个不同数字；不闭眼，不站在滑面。",
+      "safety": "周围清空，手可随时扶墙；脚踝、膝盖或髋部疼痛不做；不闭眼、不站在高处；只用小幅度动作。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "单脚静态与动态平衡、双侧协调：参照 SHAPE America 动作技能教学标准，一般身体活动背景参照 WHO。",
+      "evidenceBoundary": "单脚平衡是基本动作技能练习，不能替代平衡功能评估或前庭康复。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/",
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-48",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "稳稳跳过小河沟",
+      "ageBand": "9-12",
+      "categoryId": "locomotion",
+      "categoryLabel": "移动与协调",
+      "estimatedMinutes": 5,
+      "icon": "sports_gymnastics",
+      "primaryCoordination": "C1",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "两条胶带作“小河”边线",
+        "软垫或草地"
+      ],
+      "equipmentAlternative": "没有软垫可在草地或防滑地毯上练；不要用枕头、沙发等软而不稳的表面。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 2,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": true,
+      "howToPlay": "地上贴两条相距约 20–30 厘米的线当“小河”；孩子双脚并拢，屈膝摆臂，向前轻轻跳过“小河”，落在软垫上屈膝停稳，再做下一次。",
+      "steps": [
+        "看清小河和落点，周围留出空位。",
+        "双脚一起轻起轻落，落地时膝盖微弯像小弹簧。",
+        "稳稳停住再走回起点，跳 3–5 次就休息。"
+      ],
+      "lowerStep": "从原地向上小跳或跨过一条线开始，不要求跳过宽度，成人牵手保护。",
+      "progressStep": "把宽度增加到孩子能稳稳落地的距离（不超过 40 厘米），做 5 次；不跳高、不跳远比赛。",
+      "safety": "必须在软垫或草地上进行，不得在硬瓷砖、水泥、楼梯或家具旁跳；穿防滑鞋或赤脚在垫上；落地膝盖不要内扣；膝踝疼痛或刚扭伤不做。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "基本动作技能：双脚向前跳跃与缓冲落地；参照 SHAPE America 动作技能教学标准，一般身体活动背景参照 WHO。",
+      "evidenceBoundary": "跳跃练习有助动作技能学习；弹跳对骨密度的效果需要规律、适度且足量的训练证据，本游戏为兴趣体验，不能保证骨密度或运动表现提升。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/",
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-49",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "对墙弹接软球",
+      "ageBand": "9-12",
+      "categoryId": "manipulation",
+      "categoryLabel": "操控与手眼",
+      "estimatedMinutes": 6,
+      "icon": "sports_basketball",
+      "primaryCoordination": "C2",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "操控",
+        "稳定"
+      ],
+      "equipment": [
+        "软海绵球或软橡胶球",
+        "平整无窗的墙"
+      ],
+      "equipmentAlternative": "没有合适墙面时，可和家长在 2 米距离做低手抛接；绝不用硬球或玻璃墙。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 2,
+      "soundLevel": "中等声音",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子站在离墙约 1–1.5 米处，双手把软球低手向墙抛，让球弹地一次或从墙上弹回，再用双手接住；开始时只求接住，不追连续次数。",
+      "steps": [
+        "站在平整墙前，确认周围没有人。",
+        "双手把软球轻轻抛向墙下半部，让球慢慢弹回。",
+        "双手迎上去接住或等它弹一次再接，掉了就捡起重来。"
+      ],
+      "lowerStep": "离墙更近，成人把球轻轻递到胸前，先练双手接球；或在软垫上自己向上抛低球再接。",
+      "progressStep": "连续接住 3 次，或后退半步接一次弹地后的球；使用更小的软球前先确认孩子能稳定接住。",
+      "safety": "只对无玻璃、无挂画、无电器且平整的墙低手抛软球；球不能硬或充气太足；不抢球、不朝人扔；地面防滑，后退时先看身后。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "物体控制技能：双手抛接、反弹球追踪；参照 SHAPE America 动作技能教学标准，一般身体活动背景参照 WHO。",
+      "evidenceBoundary": "抛接技能可教学，但对视觉、专注或学业成绩的迁移效果不应夸大。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/",
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128"
+      ],
+      "fmsPrimary": "操控",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-50",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "八拍动作串烧",
+      "ageBand": "9-12",
+      "categoryId": "rhythm",
+      "categoryLabel": "节奏与律动",
+      "estimatedMinutes": 6,
+      "icon": "queue_music",
+      "primaryCoordination": "C7",
+      "secondaryCoordination": [
+        "C5"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定",
+        "操控"
+      ],
+      "equipment": [
+        "无需器材"
+      ],
+      "equipmentAlternative": "徒手即可；记不住时可看着成人慢做。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 2,
+      "soundLevel": "中等声音（可改轻声拍手）",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "和家人一起编一个八拍小片段：第 1–4 拍原地踏步，第 5–6 拍拍手两次，第 7–8 拍停住摆一个造型；练熟后连续做两轮。",
+      "steps": [
+        "先一起决定八拍里放哪些动作，越简单越好。",
+        "成人慢慢数拍，孩子做“踏、踏、踏、踏、拍、拍、停”。",
+        "两轮后交换设计者；不必追求整齐，开心参与即可。"
+      ],
+      "lowerStep": "只做四拍“踏—拍—拍—停”，成人陪做并放慢。",
+      "progressStep": "加入转手腕或左右移动一步，编成属于自己的八拍；仍避免快速旋转和跳跃。",
+      "safety": "清空周围易倒物品；动作幅度小，不做后仰、快速旋转和托举；孩子气喘或跟不上就休息。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "节拍序列、动作记忆与创造性表达：经验性设计；身体活动多样性：指南建议。",
+      "evidenceBoundary": "舞蹈和节奏活动可提升参与兴趣，但对执行功能或学业的长期效果证据混合且有限。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128",
+        "美国 HHS《Physical Activity Guidelines for Americans》第 2 版：https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-51",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "信号折返快走",
+      "ageBand": "9-12",
+      "categoryId": "reaction",
+      "categoryLabel": "反应与变向",
+      "estimatedMinutes": 6,
+      "icon": "alt_route",
+      "primaryCoordination": "C6",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "移动",
+        "稳定"
+      ],
+      "equipment": [
+        "三个软标志或杯子",
+        "胶带标出起点"
+      ],
+      "equipmentAlternative": "用纸鞋盒或软坐垫作标志；不要用玻璃杯、易倒灯具或硬物。",
+      "skipReason": null,
+      "lengthMeters": 4,
+      "widthMeters": 2,
+      "soundLevel": "有语言口令",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "在 3–4 米直线上放左、中、右三个软标志。孩子从起点快走，成人指向或说出标志方向，孩子走到那里轻触后折返回起点；全程听信号停稳再转向。",
+      "steps": [
+        "记住三个标志的位置，先慢慢走一遍。",
+        "听成人说左/中/右，快走到标志处用手轻触。",
+        "转身时先减速停稳再折返，做 3–4 趟就休息。"
+      ],
+      "lowerStep": "只设一个标志，走 2 米轻触后走回，或在原地听信号转向。",
+      "progressStep": "加入两次方向变化，如“左—右—回”；不跑、不推、不问速度，仍以停稳为准。",
+      "safety": "只快走不冲刺，地面干爽无障碍；转身前减速，标志柔软；成人不说太快，孩子看前方，不仰头或闭眼。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "指南/教学标准间接支持（非单项疗效验证）",
+      "designLabel": "方向变换、减速与再加速：基本动作技能与敏捷性教学常见组成；作为一般活动与教学背景，非专项疗效方案。",
+      "evidenceBoundary": "变向快走可练习动作控制；对运动表现或预防运动损伤的效果需要具体训练剂量和人群证据，本游戏不是训练处方。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "SHAPE America《National PE Standards》与基本动作技能教学重点：https://www.shapeamerica.org/standards/pe/",
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128"
+      ],
+      "fmsPrimary": "移动",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-52",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小桥慢慢升起来",
+      "ageBand": "9-12",
+      "categoryId": "strength",
+      "categoryLabel": "力量与耐力",
+      "estimatedMinutes": 5,
+      "icon": "sports_gymnastics",
+      "primaryCoordination": "C3",
+      "secondaryCoordination": [
+        "C1"
+      ],
+      "fmsTags": [
+        "稳定",
+        "移动"
+      ],
+      "equipment": [
+        "瑜伽垫或防滑软垫"
+      ],
+      "equipmentAlternative": "没有垫子可在防滑地毯上进行；床和沙发太软不宜，腰椎不适者只做抬臀一点点或跳过。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 1,
+      "soundLevel": "安静",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子仰卧在垫上，双膝弯起来，双脚平踩垫面与髋同宽；慢慢把屁股抬离地面一点，像小桥升起，停 1 秒再慢慢放下，做 4–6 次。",
+      "steps": [
+        "仰卧在垫上，膝盖弯起，双脚踩稳。",
+        "呼气时轻轻抬臀一点点，从肩膀到膝盖保持斜斜一条线。",
+        "停 1 秒慢慢放下，做 4–6 次后侧躺起身。"
+      ],
+      "lowerStep": "只做仰卧抱膝放松，或扶着椅背做半蹲起立 2–3 次。",
+      "progressStep": "做 6–8 次慢速，在最高点停 2 秒；不追求高、不架重物、不在颈部放东西。",
+      "safety": "不要憋气，不用力顶腰；颈部保持放松，不要用头颈支撑；腰椎或髋部疼痛、近期手术者不做，成人看护，起身时先侧卧再坐起。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "专业指南支持（非单项疗效验证）",
+      "designLabel": "自重力量与核心稳定：依据 WHO（5–17 岁）与 HHS（6–17 岁）每周至少 3 天肌肉骨骼强化活动建议。",
+      "evidenceBoundary": "臀桥是常见基础力量练习，可作为学龄儿童肌骨强化活动的低剂量组成，但具体次数和效果需个体化；本游戏不是康复处方。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128",
+        "美国 HHS《Physical Activity Guidelines for Americans》第 2 版：https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-53",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "小水母慢慢呼吸",
+      "ageBand": "9-12",
+      "categoryId": "mobility",
+      "categoryLabel": "柔韧与放松",
+      "estimatedMinutes": 4,
+      "icon": "air",
+      "primaryCoordination": "C4",
+      "secondaryCoordination": [
+        "C3"
+      ],
+      "fmsTags": [
+        "稳定",
+        "操控"
+      ],
+      "equipment": [
+        "瑜伽垫或安静坐处",
+        "可选小毛绒玩具"
+      ],
+      "equipmentAlternative": "没有垫子坐在稳固椅子上也可以；不愿闭眼就睁眼看向地面一点。",
+      "skipReason": null,
+      "lengthMeters": 2,
+      "widthMeters": 2,
+      "soundLevel": "安静（可坐着）",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "孩子舒服地坐在垫上或椅子上，一只手轻放肚子；成人慢慢数“吸 1、2、3、4，呼 1、2、3、4”，孩子感觉手随呼吸轻轻起伏，做 4–6 轮。",
+      "steps": [
+        "找个安静的地方舒服坐好，肩膀放松。",
+        "用鼻子轻轻吸气，感觉肚子像小水母慢慢鼓起来。",
+        "用嘴巴慢慢呼气，感觉小水母慢慢落下去，做 4–6 轮。"
+      ],
+      "lowerStep": "只做 3 轮，不数秒数，成人把自己的呼吸放慢陪坐；孩子不想做可以随时停。",
+      "progressStep": "把呼气稍微拉长到 5–6 秒，但仍舒服；不屏气、不强迫深到极限。",
+      "safety": "不强迫闭眼或深呼吸；头晕、胸闷、恶心立即恢复平常呼吸；呼吸练习不能替代哮喘、焦虑等疾病的治疗，有健康状况先问专业人员；成人声音要轻而非命令。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "有限证据/研究阶段",
+      "designLabel": "缓慢呼吸与放松：儿童身体活动中的常见低强度环节，属项目实施设计；WHO/NHS 只作一般活动背景，未将该练习列为治疗推荐。",
+      "evidenceBoundary": "呼吸放松可能带来短时平静感，但正念呼吸对儿童焦虑或睡眠障碍的治疗效果尚未确立。WHO 与 NHS 的儿童活动摘要未推荐本呼吸游戏治疗焦虑或改善睡眠，不应替代专业治疗。",
+      "canSolo": true,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "英国 NHS《Physical activity guidelines for children and young people》：https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-children-and-young-people/",
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    },
+    {
+      "id": "KF-CO-54",
+      "version": 1,
+      "status": "owner_approved",
+      "title": "背靠背夹球小火车",
+      "ageBand": "9-12",
+      "categoryId": "together",
+      "categoryLabel": "亲子合作",
+      "estimatedMinutes": 6,
+      "icon": "family_restroom",
+      "primaryCoordination": "C4",
+      "secondaryCoordination": [
+        "C2"
+      ],
+      "fmsTags": [
+        "稳定",
+        "操控"
+      ],
+      "equipment": [
+        "轻软球或抱枕",
+        "防滑地面"
+      ],
+      "equipmentAlternative": "没有球时可用卷起的小毛巾；更小年龄或身高差大时改成手拉手慢走，不做夹球。",
+      "skipReason": null,
+      "lengthMeters": 3,
+      "widthMeters": 2,
+      "soundLevel": "有语言口令",
+      "screenRequired": false,
+      "requiresJump": false,
+      "howToPlay": "成人和孩子背靠背站好，中间轻轻夹住一个软球或抱枕，膝盖微弯；两人一起慢慢向侧面走 3–4 小步，停稳后慢慢走回，球不掉就是成功一半。",
+      "steps": [
+        "先背靠背站好，成人调整高度让两人都舒服，轻夹软球。",
+        "一起小声数“左、左、左”，同时向侧面迈小步。",
+        "停稳再慢慢回起点，掉了就笑着捡起来，不追速度。"
+      ],
+      "lowerStep": "两人手拉手原地慢走或坐着背靠背轻轻靠一靠，先学习配合口令。",
+      "progressStep": "走 5–6 小步绕过软标志再返回，或换另一侧走；绝不后退快走或托举。",
+      "safety": "大人先确认身后无家具、地面防滑；只做小步侧走，不后退走、不跑、不托举孩子；球要轻软，夹在腰背处，不夹头颈；孩子不愿身体接触可改手拉手。",
+      "stopConditions": "出现疼痛、头晕、胸闷、明显害怕或身体不适时，立即停止并告诉家长；不要坚持完成。",
+      "evidenceLabel": "经验性设计（直接证据不足）",
+      "designLabel": "亲子合作、身体意识与稳定控制：经验性设计。",
+      "evidenceBoundary": "合作类身体游戏可增加互动乐趣，但对社交能力或体能的特定效果证据有限。",
+      "canSolo": false,
+      "canWithFamily": true,
+      "sourceRefs": [
+        "WHO《Guidelines on physical activity and sedentary behaviour》(2020)：https://www.who.int/publications/i/item/9789240015128",
+        "美国儿科学会 HealthyChildren.org《Encouraging Your Child to be Physically Active》：https://www.healthychildren.org/English/healthy-living/fitness/Pages/Encouraging-Your-Child-to-be-Physically-Active.aspx"
+      ],
+      "fmsPrimary": "稳定",
+      "materialsLicense": "活动文字：项目原创整理；未使用第三方图片或音频素材；界面图标使用 Material Icons（Apache-2.0）。",
+      "reviewNote": "活动依据为公开发表的儿童身体活动指南与基本动作技能教学资料，由项目按年龄与安全原则改编；不等同于具名儿科或运动医学专家对单项动作的签核。特殊健康状况请先咨询专业人员。"
+    }
+  ],
+  "categories": [
+    {
+      "id": "balance",
+      "label": "平衡与稳定",
+      "description": "在稳稳的身体上，练习重心和身体控制。",
+      "icon": "balance"
+    },
+    {
+      "id": "locomotion",
+      "label": "移动与协调",
+      "description": "走、跑、爬、跳，让身体移动到想去的地方。",
+      "icon": "directions_walk"
+    },
+    {
+      "id": "manipulation",
+      "label": "操控与手眼",
+      "description": "滚、拍、抛、接，练习手脚和眼睛一起工作。",
+      "icon": "sports_handball"
+    },
+    {
+      "id": "rhythm",
+      "label": "节奏与律动",
+      "description": "跟着节拍变换动作，感受身体的韵律。",
+      "icon": "music_note"
+    },
+    {
+      "id": "reaction",
+      "label": "反应与变向",
+      "description": "听信号、看示范，稳稳地停住或换方向。",
+      "icon": "bolt"
+    },
+    {
+      "id": "strength",
+      "label": "力量与耐力",
+      "description": "用自身体重做温和的抗阻和耐力练习。",
+      "icon": "fitness_center"
+    },
+    {
+      "id": "mobility",
+      "label": "柔韧与放松",
+      "description": "在舒服的范围内伸展、呼吸和慢下来。",
+      "icon": "self_improvement"
+    },
+    {
+      "id": "together",
+      "label": "亲子合作",
+      "description": "和家长一起配合完成的小挑战。",
+      "icon": "family_restroom"
     }
   ]
 }

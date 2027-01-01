@@ -1,5 +1,7 @@
 # KidsFit 协调性专项活动库 v0.1（产品建议稿）
 
+> **历史设计稿说明：** 本文保留 v0.1 的 30 个候选动作与研究背景，其中“尚未实现到 App”“30 个”等表述只代表当时状态。v0.2 已上线 54 个动作、8 个分类（每个年龄段 18 个）；新增 24 个动作的证据核查与纠正见 [独立证据核查报告](./research/EVIDENCE-RESEARCH-2027-01.md)，实际内容以 `kidsfit_app/assets/content/activities.json` 和 [v0.2 发布说明](./RELEASE-NOTES-v0.2.0-alpha.1.md) 为准。该报告只核查新增 24 条，未穷尽本文所有旧引文。
+>
 > 日期：2026-12-29　状态：待儿童运动/体适能、儿科及特殊教育顾问审核；尚未实现到 App，也不是已验证的训练方案。  
 > 配套文档：[产品与功能需求 v2.1](./PRD-v2.md)、[市面与开源技术分析](./MARKET-AND-OSS-ANALYSIS.md)、[现状审计与实施路线](./IMPLEMENTATION-ROADMAP.md)
 

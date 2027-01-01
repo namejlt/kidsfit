@@ -1,0 +1,17 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "路小动 · 儿童协调性运动游戏"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "离线优先的儿童运动游戏，只把记录留在本机"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "路小动"
+    }
+  ]
+}
+

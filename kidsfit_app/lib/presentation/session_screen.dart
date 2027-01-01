@@ -5,9 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_theme.dart';
 import '../domain/activity.dart';
 import '../domain/models.dart';
+import '../services/sound_service.dart';
 import 'app_controller.dart';
 import 'widgets/activity_visuals.dart';
 import 'widgets/common.dart';
+import 'widgets/sound_toggle.dart';
 
 class SessionScreen extends StatefulWidget {
   const SessionScreen({
@@ -148,6 +150,7 @@ class _SessionScreenState extends State<SessionScreen>
         _baseSeconds = 0;
       });
       _startTicker();
+      await _controller.playSound(SoundCue.start);
     } catch (error) {
       if (mounted) showMessage(context, _cleanError(error));
     } finally {
@@ -185,6 +188,7 @@ class _SessionScreenState extends State<SessionScreen>
     if (!mounted) return;
     setState(() {});
     _startTicker();
+    await _controller.playSound(SoundCue.step);
   }
 
   Future<void> _leave() async {
@@ -218,6 +222,7 @@ class _SessionScreenState extends State<SessionScreen>
   Future<void> _changeStep(int next) async {
     if (_finished) return;
     setState(() => _step = _safeStep(next));
+    await _controller.playSound(SoundCue.step);
     final active = _myActive;
     if (active == null) return;
     try {
@@ -278,6 +283,7 @@ class _SessionScreenState extends State<SessionScreen>
         _lastMood = mood;
         _allowPop = true;
       });
+      await _controller.playSound(completed ? SoundCue.finish : SoundCue.stop);
     } catch (error) {
       if (mounted) showMessage(context, _cleanError(error));
     } finally {
@@ -313,6 +319,7 @@ class _SessionScreenState extends State<SessionScreen>
                 : _activity.title,
           ),
           actions: [
+            SoundToggle(controller: _controller),
             if (!_intro && !_finished && thisActive != null)
               Padding(
                 padding: const EdgeInsets.only(right: 16),
@@ -392,6 +399,10 @@ class _IntroView extends StatelessWidget {
     final otherActive = controller.activeSession != null;
     final ageMismatch =
         controller.band != null && controller.band != activity.ageBand;
+    final conflict = _isQuietOrConflict(controller, activity);
+    final soundOn = controller.soundEnabled;
+    final blocked = busy || otherActive;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
       children: [
@@ -407,7 +418,7 @@ class _IntroView extends StatelessWidget {
                     ActivityBadge(
                       iconName: activity.icon,
                       domain: activity.primaryFms,
-                      size: 74,
+                      size: 72,
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -420,23 +431,8 @@ class _IntroView extends StatelessWidget {
                           ),
                           const SizedBox(height: 5),
                           Text(
-                            '${activity.primaryCoordination} · 约 ${activity.estimatedMinutes} 分钟 · ${activity.ageBand.label}',
+                            '${activity.categoryLabel} · 约 ${activity.estimatedMinutes} 分钟 · ${activity.ageBand.label}',
                             style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                          const SizedBox(height: 8),
-                          Wrap(
-                            spacing: 6,
-                            runSpacing: 6,
-                            children: [
-                              TagPill(
-                                activity.primaryFms.label,
-                                color: softColorFor(activity.primaryFms),
-                              ),
-                              TagPill(
-                                activity.evidenceLabel,
-                                color: const Color(0xFFF2EEF8),
-                              ),
-                            ],
                           ),
                         ],
                       ),
@@ -449,7 +445,7 @@ class _IntroView extends StatelessWidget {
                     color: kPeach,
                     icon: Icons.pause_circle_outline_rounded,
                     title: '还有一项练习正在进行',
-                    text: '请先回到“今日”页，点“继续”把它做完，或先把当前练习暂停。一次只记录一项，小脑袋更轻松。',
+                    text: '请先回到“今日”页，点“继续”把它做完。一次只记录一项，小脑袋更轻松。',
                   ),
                 ],
                 if (ageMismatch) ...[
@@ -462,155 +458,228 @@ class _IntroView extends StatelessWidget {
                         '你家孩子目前是 ${controller.band!.label}。可以当成亲子小游戏试玩，但请由成人判断难度是否合适，不按大孩子的标准要求。',
                   ),
                 ],
+                const SizedBox(height: 18),
+                if (activity.canSolo) ...[
+                  FilledButton.icon(
+                    key: const ValueKey('session-start-solo'),
+                    onPressed: blocked
+                        ? null
+                        : () => onStart(withFamily: false),
+                    icon: const Icon(Icons.directions_run_rounded),
+                    label: const Text('自己试试'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    key: const ValueKey('session-start-family'),
+                    onPressed: blocked ? null : () => onStart(withFamily: true),
+                    icon: const Icon(Icons.family_restroom_rounded),
+                    label: const Text('和家长一起'),
+                  ),
+                ] else
+                  FilledButton.icon(
+                    key: const ValueKey('session-start-family'),
+                    onPressed: blocked ? null : () => onStart(withFamily: true),
+                    icon: const Icon(Icons.family_restroom_rounded),
+                    label: const Text('和家长一起'),
+                  ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      soundOn
+                          ? Icons.volume_up_rounded
+                          : Icons.volume_off_rounded,
+                      size: 17,
+                      color: kGreen,
+                    ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        soundOn ? '开始有上行音，完成有结束旋律。' : '音效已关闭，开始和完成会有画面提示。',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 14),
-                AppCard(
-                  color: const Color(0xFFFFFDF8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                FoldCard(
+                  key: const ValueKey('intro-how'),
+                  title: '怎么玩、怎么调',
+                  icon: Icons.menu_book_rounded,
+                  children: [
+                    Text(
+                      '先选今天的做法',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '没有标准难度。原版只是起点，想轻松一点或挑战一下，都由孩子今天的感受决定。',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: SessionLevel.values
+                          .map(
+                            (item) => ChoiceChip(
+                              label: Text(item.label),
+                              selected: level == item,
+                              onSelected: busy ? null : (_) => onLevel(item),
+                            ),
+                          )
+                          .toList(growable: false),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: CueMode.values
+                          .map(
+                            (item) => ChoiceChip(
+                              label: Text(item.label),
+                              selected: cue == item,
+                              onSelected: busy ? null : (_) => onCue(item),
+                            ),
+                          )
+                          .toList(growable: false),
+                    ),
+                    const SizedBox(height: 12),
+                    AppCard(
+                      color: kMint,
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${level.label} · ${cue.label}',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            activity.instructionFor(level),
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            activity.levelTip(level),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      '一步一步',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    for (var i = 0; i < activity.steps.length; i++)
+                      _StepLine(
+                        number: i + 1,
+                        text: activity.steps[i],
+                        active: i == 0,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                FoldCard(
+                  key: const ValueKey('intro-safety'),
+                  title: '安全与准备',
+                  icon: Icons.health_and_safety_outlined,
+                  color: const Color(0xFFFFF8E9),
+                  children: [
+                    if (conflict) ...[
                       Text(
-                        '玩之前，看看这三件事',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 12),
-                      _InfoLine(
-                        icon: Icons.place_outlined,
-                        label: '空间',
-                        value: activity.spaceLabel,
-                      ),
-                      _InfoLine(
-                        icon: Icons.inventory_2_outlined,
-                        label: '器材',
-                        value: activity.equipment.isEmpty
-                            ? '不需要特别器材，徒手或日常物品即可'
-                            : activity.equipmentLabel,
-                      ),
-                      if (activity.equipmentAlternative.isNotEmpty)
-                        _InfoLine(
-                          icon: Icons.swap_horiz_rounded,
-                          label: '安全替代',
-                          value: activity.equipmentAlternative,
+                        '今天的条件里设置了安静或坐着也能玩。这项玩法可能声音较大或需要起身，想换一个可以回玩法库另选。',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: const Color(0xFF9A5B26),
                         ),
-                      _InfoLine(
-                        icon: Icons.hearing_outlined,
-                        label: '声音',
-                        value: activity.soundLevel,
                       ),
-                      _InfoLine(
-                        icon: Icons.family_restroom_rounded,
-                        label: '谁可以一起',
-                        value: activity.canSolo
-                            ? '孩子可以自己试试，也可以和家长一起'
-                            : '需要成人协助。请选“和家长一起”，不要让孩子独自尝试',
-                      ),
+                      const SizedBox(height: 10),
                     ],
-                  ),
-                ),
-                if (_isQuietOrConflict(controller, activity)) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    '小提示：今天的条件里设置了安静或坐着也能玩。这项玩法可能声音较大或需要起身，想换一个可回玩法库另选。',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-                const SizedBox(height: 16),
-                SectionTitle('先选今天的做法'),
-                const Text(
-                  '没有标准难度。原版只是起点，想降低或挑战都由孩子今天的感受决定。',
-                  style: TextStyle(fontSize: 13, height: 1.5),
+                    _InfoLine(
+                      icon: Icons.place_outlined,
+                      label: '空间',
+                      value: activity.spaceLabel,
+                    ),
+                    _InfoLine(
+                      icon: Icons.inventory_2_outlined,
+                      label: '器材',
+                      value: activity.equipment.isEmpty
+                          ? '不需要特别器材，徒手或日常物品即可'
+                          : activity.equipmentLabel,
+                    ),
+                    if (activity.equipmentAlternative.isNotEmpty)
+                      _InfoLine(
+                        icon: Icons.swap_horiz_rounded,
+                        label: '安全替代',
+                        value: activity.equipmentAlternative,
+                      ),
+                    _InfoLine(
+                      icon: Icons.hearing_outlined,
+                      label: '声音',
+                      value: activity.soundLevel,
+                    ),
+                    _InfoLine(
+                      icon: Icons.family_restroom_rounded,
+                      label: '谁可以一起',
+                      value: activity.canSolo
+                          ? '孩子可以自己试试，也可以和家长一起'
+                          : '需要成人协助，请不要让孩子独自尝试',
+                    ),
+                    const SizedBox(height: 12),
+                    _Callout(
+                      color: const Color(0xFFFFF4DC),
+                      icon: Icons.health_and_safety_outlined,
+                      title: '安全放在第一位',
+                      text: '${activity.safety}\n\n${activity.stopConditions}',
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: SessionLevel.values
-                      .map(
-                        (item) => ChoiceChip(
-                          label: Text(item.label),
-                          selected: level == item,
-                          onSelected: busy ? null : (_) => onLevel(item),
-                        ),
-                      )
-                      .toList(growable: false),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  children: CueMode.values
-                      .map(
-                        (item) => ChoiceChip(
-                          label: Text(item.label),
-                          selected: cue == item,
-                          onSelected: busy ? null : (_) => onCue(item),
-                        ),
-                      )
-                      .toList(growable: false),
-                ),
-                const SizedBox(height: 14),
-                AppCard(
-                  color: kMint,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                FoldCard(
+                  key: const ValueKey('intro-evidence'),
+                  title: '动作依据与审核',
+                  icon: Icons.school_outlined,
+                  children: [
+                    Text(
+                      activity.evidenceLabel,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '${activity.designLabel}。${activity.evidenceBoundary}',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      '这些玩法是给孩子多种动作体验的日常机会，不是医疗或康复处方，也不保证提高某种体能或视力。审核说明：${activity.reviewNote}',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    if (activity.sourceRefs.isNotEmpty) ...[
+                      const SizedBox(height: 12),
                       Text(
-                        level.label,
+                        '参考依据',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        activity.instructionFor(level),
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        activity.levelTip(level),
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
+                      for (final ref in activity.sourceRefs)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Text(
+                            '• $ref',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ),
                     ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                SectionTitle('一步一步'),
-                for (var i = 0; i < activity.steps.length; i++)
-                  _StepLine(
-                    number: i + 1,
-                    text: activity.steps[i],
-                    active: i == 0,
-                  ),
-                const SizedBox(height: 16),
-                _Callout(
-                  color: const Color(0xFFFFF4DC),
-                  icon: Icons.health_and_safety_outlined,
-                  title: '安全放在第一位',
-                  text: '${activity.safety}\n\n${activity.stopConditions}',
-                ),
-                const SizedBox(height: 10),
-                _Callout(
-                  color: const Color(0xFFF4F1FA),
-                  icon: Icons.school_outlined,
-                  title: '它更侧重什么？',
-                  text:
-                      '${activity.designLabel}。${activity.evidenceBoundary}。\n\n这些玩法是给孩子多种动作体验的日常机会，不是医疗或康复处方，也不保证提高某种体能或视力。\n\n审核说明：${activity.reviewNote}',
-                ),
-                const SizedBox(height: 18),
-                FilledButton.icon(
-                  onPressed: busy || otherActive || !activity.canSolo
-                      ? null
-                      : () => onStart(withFamily: false),
-                  icon: const Icon(Icons.directions_run_rounded),
-                  label: Text(activity.canSolo ? '自己试试' : '需和家长一起'),
-                ),
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed: busy || otherActive
-                      ? null
-                      : () => onStart(withFamily: true),
-                  icon: const Icon(Icons.family_restroom_rounded),
-                  label: const Text('和家长一起'),
+                  ],
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '开始后计时由你决定：可以暂停、结束，也可以中途换难度或口令方式。不会按排名或打卡惩罚你。',
+                  '不舒服就停下来告诉大人；今天不想继续也可以。',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -667,9 +736,10 @@ class _RunningView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final steps = activity.steps;
+    final currentIndex = steps.isEmpty ? 0 : step.clamp(0, steps.length - 1);
     final currentStep = steps.isEmpty
         ? activity.howToPlay
-        : steps[step.clamp(0, steps.length - 1)];
+        : steps[currentIndex];
     final targetSeconds = activity.estimatedMinutes * 60;
     final ratio = targetSeconds <= 0
         ? 0.0
@@ -689,262 +759,184 @@ class _RunningView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       if (paused)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: _Callout(
-                            color: kPeach,
-                            icon: Icons.pause_circle_outline_rounded,
-                            title: '已经暂停，慢慢来',
-                            text: '计时和步骤都替你留着。休息好了，想继续的时候再按“继续”。',
+                        _StatusBanner(
+                          key: const ValueKey('session-paused-banner'),
+                          icon: Icons.pause_circle_outline_rounded,
+                          text: '已暂停。计时和步骤替你留着，休息好了再继续。',
+                        )
+                      else if (reachedTarget)
+                        _StatusBanner(
+                          key: const ValueKey('session-target-banner'),
+                          icon: Icons.celebration_outlined,
+                          text: '到参考时长啦。做完眼前这一小步，想休息就可以休息。',
+                        ),
+                      if (paused || reachedTarget) const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Icon(
+                            cue == CueMode.listen
+                                ? Icons.record_voice_over_rounded
+                                : Icons.photo_library_outlined,
+                            color: kGreen,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              cue == CueMode.listen
+                                  ? '听口令 · 慢慢跟'
+                                  : '看动作卡 · 慢慢跟',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${_formatTime(seconds)} / 约 ${activity.estimatedMinutes} 分钟',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(9),
+                        child: LinearProgressIndicator(
+                          value: ratio,
+                          minHeight: 8,
+                          backgroundColor: kMint,
+                          valueColor: AlwaysStoppedAnimation(
+                            reachedTarget ? kOrange : kGreen,
                           ),
                         ),
+                      ),
+                      const SizedBox(height: 14),
                       AppCard(
                         color: Colors.white,
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              children: [
-                                Icon(
-                                  cue == CueMode.listen
-                                      ? Icons.record_voice_over_rounded
-                                      : Icons.photo_library_outlined,
-                                  color: kGreen,
-                                  size: 22,
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  cue == CueMode.listen
-                                      ? '听口令 · 慢慢跟'
-                                      : '看动作卡 · 慢慢跟',
-                                  style: Theme.of(
-                                    context,
-                                  ).textTheme.titleMedium,
-                                ),
-                                const Spacer(),
-                                Text(
-                                  '${_formatTime(seconds)} / 约 ${activity.estimatedMinutes} 分钟',
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(9),
-                              child: LinearProgressIndicator(
-                                value: ratio,
-                                minHeight: 8,
-                                backgroundColor: kMint,
-                                valueColor: AlwaysStoppedAnimation(
-                                  reachedTarget ? kOrange : kGreen,
-                                ),
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 220),
+                              child: ActivityBadge(
+                                key: ValueKey('${activity.id}-$currentIndex'),
+                                iconName: activity.icon,
+                                domain: activity.primaryFms,
+                                size: 82,
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 10),
                             Text(
-                              reachedTarget
-                                  ? '已经到参考时长啦。做完眼前这一小步，想休息就可以休息。'
-                                  : '不用盯着时间。做完一小步，就给自己一点掌声。',
+                              steps.isEmpty
+                                  ? '跟着做'
+                                  : '第 ${currentIndex + 1} / ${steps.length} 步',
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
-                          ],
-                        ),
-                      ),
-                      if (reachedTarget) ...[
-                        const SizedBox(height: 10),
-                        _Callout(
-                          color: const Color(0xFFFFF4DC),
-                          icon: Icons.celebration_outlined,
-                          title: '到参考时长啦',
-                          text: '时间只是参考，不是考试。现在结束很棒，想再试一小步也可以，但不必逞强。',
-                        ),
-                      ],
-                      const SizedBox(height: 14),
-                      if (cue == CueMode.listen)
-                        AppCard(
-                          color: kMint,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Text(
-                                    '🔊',
-                                    style: TextStyle(fontSize: 28),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    '今天的口令',
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.titleMedium,
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              Text(
-                                activity.instructionFor(level),
-                                style: Theme.of(
-                                  context,
-                                ).textTheme.titleLarge?.copyWith(height: 1.5),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                activity.levelTip(level),
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
-                        )
-                      else
-                        AppCard(
-                          color: const Color(0xFFFFF9EC),
-                          child: Column(
-                            children: [
-                              Text(
-                                steps.isEmpty
-                                    ? '动作卡'
-                                    : '第 ${step + 1} / ${steps.length} 步',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                              const SizedBox(height: 8),
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 220),
-                                child: ActivityBadge(
-                                  key: ValueKey('${activity.id}-$step'),
-                                  iconName: activity.icon,
-                                  domain: activity.primaryFms,
-                                  size: 104,
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
+                            const SizedBox(height: 6),
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 220),
+                              child: Text(
                                 currentStep,
-                                key: ValueKey('text-${activity.id}-$step'),
+                                key: ValueKey(
+                                  'text-${activity.id}-${steps.isEmpty ? 'single' : currentIndex}',
+                                ),
                                 textAlign: TextAlign.center,
                                 style: Theme.of(
                                   context,
                                 ).textTheme.titleLarge?.copyWith(height: 1.5),
                               ),
-                              const SizedBox(height: 8),
-                              Text(
-                                '动作卡用大图标和小步骤帮孩子看懂，不是真人视频示范。家长可以先照着文字做给孩子看。',
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                              if (activity.canWithFamily) ...[
-                                const SizedBox(height: 4),
-                                const Text(
-                                  '需要时请家长在旁边一起做，或用手势提醒。',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Color(0xFF65756E),
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      const SizedBox(height: 12),
-                      if (steps.isNotEmpty)
-                        AppCard(
-                          color: const Color(0xFFFBFDFB),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      currentStep,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium
-                                          ?.copyWith(height: 1.45),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                '小步提示：${activity.lowerStep}',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                              if (step == steps.length - 1 &&
-                                  steps.length > 1) ...[
-                                const SizedBox(height: 4),
-                                Text(
-                                  '想多试一点：${activity.progressStep}',
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
+                            ),
+                            if (steps.length > 1) ...[
                               const SizedBox(height: 10),
                               Row(
                                 children: [
-                                  if (steps.length > 1)
-                                    TextButton(
-                                      onPressed: paused || busy || step == 0
-                                          ? null
-                                          : () => onStep(step - 1),
-                                      child: const Text('上一步'),
-                                    ),
+                                  TextButton(
+                                    onPressed:
+                                        paused || busy || currentIndex == 0
+                                        ? null
+                                        : () => onStep(currentIndex - 1),
+                                    child: const Text('上一步'),
+                                  ),
                                   const Spacer(),
                                   Text(
-                                    '${step + 1} / ${steps.length}',
+                                    '${currentIndex + 1} / ${steps.length}',
                                     style: Theme.of(
                                       context,
                                     ).textTheme.bodySmall,
                                   ),
                                   const Spacer(),
-                                  if (steps.length > 1)
-                                    TextButton(
-                                      onPressed:
-                                          paused ||
-                                              busy ||
-                                              step >= steps.length - 1
-                                          ? null
-                                          : () => onStep(step + 1),
-                                      child: const Text('下一步'),
-                                    ),
+                                  TextButton(
+                                    onPressed:
+                                        paused ||
+                                            busy ||
+                                            currentIndex >= steps.length - 1
+                                        ? null
+                                        : () => onStep(currentIndex + 1),
+                                    child: const Text('下一步'),
+                                  ),
                                 ],
                               ),
                             ],
-                          ),
+                          ],
                         ),
-                      const SizedBox(height: 12),
+                      ),
+                      const SizedBox(height: 10),
                       Row(
                         children: [
                           Expanded(
                             child: OutlinedButton.icon(
+                              key: const ValueKey('session-mode'),
                               onPressed: paused || busy
                                   ? null
                                   : () => _openModeSheet(context),
-                              icon: const Icon(Icons.tune_rounded, size: 20),
+                              icon: const Icon(Icons.tune_rounded, size: 19),
                               label: Text(
-                                '${level.label} · ${cue.label}',
+                                '调一调 · ${level.label} · ${cue.label}',
                                 overflow: TextOverflow.ellipsis,
-                              ),
-                              style: OutlinedButton.styleFrom(
-                                minimumSize: const Size(0, 46),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                ),
-                                textStyle: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w700,
-                                ),
                               ),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
-                      _Callout(
-                        color: const Color(0xFFFFF4DC),
-                        icon: Icons.health_and_safety_outlined,
-                        title: '随时可以停',
-                        text: activity.stopConditions,
+                      const SizedBox(height: 10),
+                      FoldCard(
+                        key: const ValueKey('running-details'),
+                        title: '玩法、步骤与安全',
+                        icon: Icons.menu_book_rounded,
+                        children: [
+                          Text(
+                            '全部步骤',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 4),
+                          for (var i = 0; i < steps.length; i++)
+                            _StepLine(
+                              number: i + 1,
+                              text: steps[i],
+                              active: steps.length > 1 && i == currentIndex,
+                            ),
+                          const SizedBox(height: 8),
+                          Text(
+                            '${level.label}的玩法：${activity.instructionFor(level)}',
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            '小步提示：${activity.lowerStep}',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          if (steps.isEmpty) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              '想多试一点：${activity.progressStep}',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ],
+                          const SizedBox(height: 12),
+                          _Callout(
+                            color: const Color(0xFFFFF4DC),
+                            icon: Icons.health_and_safety_outlined,
+                            title: '随时可以停',
+                            text: activity.stopConditions,
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -968,6 +960,38 @@ class _RunningView extends StatelessWidget {
     await showModalBottomSheet<void>(
       context: context,
       builder: (_) => _ModeSheet(level: level, cue: cue, onMode: onMode),
+    );
+  }
+}
+
+class _StatusBanner extends StatelessWidget {
+  const _StatusBanner({super.key, required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      decoration: BoxDecoration(
+        color: kPeach,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, color: kGreen, size: 21),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1254,67 +1278,85 @@ class _FinishedView extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  completed ? '🌟' : '🌙',
-                  style: const TextStyle(fontSize: 76),
+                Center(
+                  child: Container(
+                    width: 96,
+                    height: 96,
+                    decoration: BoxDecoration(
+                      color: completed ? kMint : kPeach,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      completed
+                          ? Icons.celebration_rounded
+                          : Icons.nightlight_round,
+                      size: 48,
+                      color: completed ? kGreen : kOrange,
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 14),
                 Text(
                   completed ? '今天的这一小段完成啦' : '今天先到这里，也很好',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
-                const SizedBox(height: 12),
-                AppCard(
-                  color: Colors.white,
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          ActivityBadge(
-                            iconName: activity.icon,
-                            domain: activity.primaryFms,
-                            size: 50,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  activity.title,
-                                  style: Theme.of(
-                                    context,
-                                  ).textTheme.titleMedium,
-                                ),
-                                Text(
-                                  completed
-                                      ? '记录了约 $minutes 分钟，还有你的真实感受：${mood?.label ?? '记下了'}'
-                                      : '这次没有记作完成，但你愿意尝试、知道什么时候停下，本身就是重要的学习。',
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 14),
-                const Text(
-                  '不用和别人比，也不用每天都做到。休息一下，喝口水。下次想动的时候，再来选一个喜欢的。',
+                const SizedBox(height: 8),
+                Text(
+                  completed
+                      ? '${activity.title} · 约 $minutes 分钟'
+                      : '${activity.title} · 愿意尝试、知道什么时候停下，也很棒。',
                   textAlign: TextAlign.center,
-                  style: TextStyle(height: 1.6),
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: onClose,
-                    child: const Text('回到今日'),
-                  ),
+                const SizedBox(height: 22),
+                FilledButton(
+                  key: const ValueKey('finished-close'),
+                  onPressed: onClose,
+                  child: const Text('回到今日'),
+                ),
+                const SizedBox(height: 12),
+                FoldCard(
+                  key: const ValueKey('finished-details'),
+                  title: '看看这次的记录',
+                  icon: Icons.receipt_long_rounded,
+                  children: [
+                    Row(
+                      children: [
+                        ActivityBadge(
+                          iconName: activity.icon,
+                          domain: activity.primaryFms,
+                          size: 46,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                activity.title,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                completed
+                                    ? '记录了约 $minutes 分钟 · 真实感受：${mood?.label ?? '记下了'}'
+                                    : '这次记作没有完成，不扣分，也没有排名。',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      '休息一下，喝口水。不用和别人比，也不用每天都做到。下次想动的时候，再来选一个喜欢的。',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
                 ),
               ],
             ),

@@ -1,0 +1,2 @@
+# Obfuscation is disabled for this prototype in entry/build-profile.json5.
+

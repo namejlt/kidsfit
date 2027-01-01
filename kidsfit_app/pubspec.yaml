@@ -1,7 +1,7 @@
 name: kidsfit
 description: "路小动 KidsFit：面向 3–12 岁儿童的家庭身体活动与协调练习小工具，本地优先。"
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.10.0
