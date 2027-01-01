@@ -60,7 +60,7 @@ export class KidsFitStore {
     } catch (error) {
       // A failed first load must not stay cached forever; the page shows a retry action.
       this.initializing = null;
-      throw error;
+      throw error as Error;
     }
   }
 

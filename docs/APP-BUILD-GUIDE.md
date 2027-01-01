@@ -1,6 +1,6 @@
 # 应用构建指南
 
-适用于 `kidsfit_app/` 的离线优先 Flutter 客户端（`v0.2.0-alpha.1`）。Android 是已构建验证的主力版本；`harmony/` 是单独的鸿蒙原生 ArkTS 源码版，构建步骤见[鸿蒙原生版说明](../harmony/README.md)。
+适用于 `kidsfit_app/` 的离线优先 Flutter 客户端（`v0.2.0-alpha.2`）。Android 是已构建验证的主力版本；`harmony/` 是独立的 OpenHarmony 原生 ArkTS/ArkUI 工程，已用公开工具链实际编译为未签名 HAP，构建步骤见[鸿蒙原生版说明](../harmony/README.md)。
 
 ## 1. 已验证环境
 
@@ -12,10 +12,12 @@
 | Android SDK | Platform 35/36、Build-Tools 36.0.0 | 实际 APK：`minSdk 24` / `targetSdk 36` |
 | Android NDK | 28.2.13676358 | 原生插件构建 |
 | CMake | 3.22.1 | 原生插件构建 |
-| Node.js | 26.x | 仅用于鸿蒙源码静态自检与内容/提示音生成脚本，不是 Android 运行时依赖 |
+| Node.js | 26.x | 用于鸿蒙静态自检、hvigor 与内容/提示音生成脚本，不是 Android 运行时依赖 |
+| OpenHarmony SDK | 5.0.0.71（API 12） | 公开 OpenHarmony SDK，含 ets/js/native/previewer/toolchains；用于原生 HAP 构建 |
+| hvigor | 5.16.2 | `@ohos/hvigor` 与 `@ohos/hvigor-ohos-plugin`；命令行构建器未提交到仓库 |
 | Go | 1.27.5 | 仅旧后端原型；`go.mod` 指令为 1.26.3 |
 
-需要在 PATH 中有 `flutter`、`dart`、`adb`；Android 构建还需要 `ANDROID_HOME` 或 `ANDROID_SDK_ROOT`、JDK 21 及已接受的 SDK 许可。iOS 构建本次**未验证**，Windows 不能构建 iOS。鸿蒙所需的 DevEco Studio、HarmonyOS SDK、hvigor、ohpm、hdc 在本机均不存在，因此没有生成 HAP。
+需要在 PATH 中有 `flutter`、`dart`、`adb`；Android 构建还需要 `ANDROID_HOME` 或 `ANDROID_SDK_ROOT`、JDK 21 及已接受的 SDK 许可。iOS 构建本次**未验证**，Windows 不能构建 iOS。OpenHarmony 使用公开 API 12 SDK 与 hvigor 命令行构建；没有使用 DevEco Studio、官方 HarmonyOS NEXT 商业 SDK 或 HMS，也没有生成签名材料。公开工具链附带的 hdc 没有发现设备。
 
 ## 2. 获取代码与依赖
 
@@ -75,7 +77,7 @@ flutter build apk --release
 | 内置音频 | `res/raw/kidsfit_start.wav`、`kidsfit_step.wav`、`kidsfit_finish.wav`、`kidsfit_stop.wav`（编译后资源名在 APK 中可能缩写，已用 `aapt2 dump resources` 核对映射） |
 | 签名 | `apksigner verify` 通过 v2；证书是 `CN=Android Debug`，**不是生产签名** |
 
-发布预览副本、清单与 SHA-256 见仓库 `dist/KidsFit-v0.2.0-alpha.1-android.apk`、`dist/SHA256SUMS.txt`。此次重建已核对 APK 内嵌 `assets/flutter_assets/assets/content/activities.json` 与源文件（以及同步后的鸿蒙 rawfile）SHA-256 均为 `504C8D8D08C63EDEFAFB3A3CC5453BF4F6332B8DED2C8DD6EBE5C58BB1FB9C68`。
+发布预览副本、清单与 SHA-256 见仓库 `dist/KidsFit-v0.2.0-alpha.2-android.apk`、`dist/KidsFit-v0.2.0-alpha.2-openharmony-unsigned.hap` 与 `dist/SHA256SUMS.txt`。`alpha.2` 的 Android APK 与 `alpha.1` 字节相同。APK 内嵌 `assets/flutter_assets/assets/content/activities.json` 与源文件（以及同步后的 OpenHarmony rawfile）SHA-256 均为 `504C8D8D08C63EDEFAFB3A3CC5453BF4F6332B8DED2C8DD6EBE5C58BB1FB9C68`。
 
 Release 预览包以 `flutter build apk --release` 生成；`android/app/build.gradle.kts` 当前仍使用 `signingConfig = signingConfigs.getByName("debug")`。在正式分发前必须替换为自己控制的私有 keystore；不要把密钥密码写进仓库。Debug 构建带 Flutter 调试模板的 `INTERNET` 权限，只用于开发，不随 Release 提供。
 
@@ -92,14 +94,27 @@ adb install -r build\app\outputs\flutter-apk\app-release.apk
 
 ## 6. 鸿蒙原生版
 
-源码位于 `harmony/`。本机只有 Node 静态自检能力：
+工程位于 `harmony/`。离线静态自检：
 
 ```powershell
 cd harmony
 node tools/static-check.mjs
 ```
 
-DevEco Studio 5.0+ / API 12 导入、ohpm 同步、签名、HAP 构建与真机冒烟清单见 [harmony/README.md](../harmony/README.md)。静态扫描只检查文件、JSON5 兼容 JSON、资源引用、括号/字符串、禁止的联网/权限线索与 WAV 参数，**不能证明 ArkTS 类型、SDK API 精确兼容或运行成功**。本 Release 不上传未编译的 HAP，只提供源码。
+本版静态检查为 `43 pass / 1 warning / 0 error`，唯一 warning 为内容未重新做医学/儿童发展学评审。它不替代编译；本版另在公开 **OpenHarmony SDK 5.0.0.71（API 12）+ hvigor 5.16.2** 上实际执行 release 构建：
+
+```powershell
+# SDK 根目录为 12/ 的父目录；hvigorw.bat 来自可运行的本机命令行分发
+$env:OHOS_BASE_SDK_HOME = 'C:\path\to\ohos-sdk'
+$env:NODE_HOME = 'C:\path\to\node'
+Remove-Item Env:DEVECO_SDK_HOME -ErrorAction SilentlyContinue
+Set-Location harmony
+hvigorw.bat assembleHap --mode module -p product=default -p module=entry@default -p buildMode=release --no-daemon
+```
+
+实际结果：`CompileArkTS`、`PackageHap`、`BUILD SUCCESSFUL`，退出码 0；产物 `782,868 bytes`，SHA-256 `17F981C0ED561EBC2FD64BCBF237F8BACF6C273A692AD05BEBFA9F2464E8A548`，即 `dist/KidsFit-v0.2.0-alpha.2-openharmony-unsigned.hap`。ZIP 15 个条目、CRC 通过、无 source map；`bundleName=com.kidsfit.harmony`、`versionName=0.2.0`、`versionCode=2000000`、API 12、`deviceTypes=[default, tablet]`；内嵌活动 JSON 和四个 WAV 与源文件逐字节一致。
+
+**该 HAP 未签名**：`signingConfigs` 为空，`hap-sign-tool verify-app` 退出码 1；`hdc list targets` 实际输出 `[Empty]`（没有连接设备）。未安装、未在设备或模拟器运行；未使用 DevEco Studio 或官方 HarmonyOS NEXT/HMS SDK。配置改动、风险与设备验收清单见 [harmony/README.md](../harmony/README.md)。不能把“编译打包通过”表述为“已签名可安装”或“运行时验证通过”。
 
 ## 7. 正式签名与分发
 
@@ -107,7 +122,7 @@ DevEco Studio 5.0+ / API 12 导入、ohpm 同步、签名、HAP 构建与真机�
 2. 按 [Flutter 官方 Android 签名文档](https://docs.flutter.dev/deployment/android#signing-the-app) 修改 `android/app/build.gradle.kts` 的 release 签名配置，确认 `flutter build apk --release` 或 `flutter build appbundle --release` 使用正式签名。
 3. 使用 `apksigner verify --print-certs` 核对证书不再是 `Android Debug`。
 4. 确认正式包中的权限、版本号、第三方许可清单与发布说明；把 `LICENSE`、`NOTICE`、`THIRD_PARTY_NOTICES.md` 随分发提供，或在应用内提供完整许可页。
-5. 鸿蒙工程需在真实工具链中完成 release 签名与设备测试后，才可作为安装包分发。
+5. OpenHarmony 工程已通过公开 SDK 的 release 编译打包，但产物未签名；需用自己的证书与 profile 完成签名，并在目标官方工具链与设备上测试后，才可作为安装包分发。
 6. 上架前完成真机安装/交互/无障碍、儿童内容专业审核与隐私评估；当前项目没有上架任何应用商店。
 
 ## 8. 内容与提示音生成脚本
@@ -127,8 +142,8 @@ go build ./...
 
 ## 10. 产物与许可
 
-- 当前发布说明：[RELEASE-NOTES-v0.2.0-alpha.1.md](RELEASE-NOTES-v0.2.0-alpha.1.md)
-- 上一版基线：[RELEASE-NOTES-v0.1.0-alpha.1.md](RELEASE-NOTES-v0.1.0-alpha.1.md)
+- 当前发布说明：[RELEASE-NOTES-v0.2.0-alpha.2.md](RELEASE-NOTES-v0.2.0-alpha.2.md)
+- 上一版基线：[RELEASE-NOTES-v0.2.0-alpha.1.md](RELEASE-NOTES-v0.2.0-alpha.1.md)
 - 鸿蒙说明：[harmony/README.md](../harmony/README.md)
 - 开源与第三方依赖：[OPEN-SOURCE.md](OPEN-SOURCE.md)、[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
 - 根许可：[LICENSE](../LICENSE)、归属声明 [NOTICE](../NOTICE)

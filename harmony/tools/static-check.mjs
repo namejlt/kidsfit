@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Offline static self-check for the KidsFit HarmonyOS project.
+// Offline static self-check for the KidsFit OpenHarmony project.
 // This is NOT a compiler. It checks file structure, JSON/JSON5-as-JSON,
 // resource references, imports/exports, basic ArkTS constraints and assets.
 
@@ -203,8 +203,8 @@ if (moduleConfig && moduleConfig.module) {
   } else {
     pass(`module.json5: ${mod.name}/${mod.type}/${mod.mainElement}, pages=${mod.pages}`);
   }
-  if (!Array.isArray(mod.deviceTypes) || !mod.deviceTypes.includes('phone')) {
-    fail('module.json5: deviceTypes 应包含 phone');
+  if (!Array.isArray(mod.deviceTypes) || !mod.deviceTypes.includes('default')) {
+    fail('module.json5: deviceTypes 应包含 default（OpenHarmony 默认设备类型）');
   }
   if (mod.requestPermissions !== undefined) {
     fail('module.json5: 隐私边界要求零权限，不应出现 requestPermissions');
@@ -246,12 +246,14 @@ if (packageEntry && packageEntry.name !== 'entry') {
 const buildProfile = parsedJson.get('build-profile.json5');
 if (buildProfile && buildProfile.app && Array.isArray(buildProfile.app.products)) {
   const product = buildProfile.app.products[0];
-  if (!product || typeof product.compatibleSdkVersion !== 'string') {
-    fail('build-profile.json5: 缺少 compatibleSdkVersion');
-  } else if (!product.compatibleSdkVersion.includes('(12)')) {
-    fail(`build-profile.json5: compatibleSdkVersion 不是 API 12: ${product.compatibleSdkVersion}`);
+  if (!product || typeof product.compileSdkVersion !== 'number' || typeof product.compatibleSdkVersion !== 'number') {
+    fail('build-profile.json5: OpenHarmony 模式需要数字 compileSdkVersion 与 compatibleSdkVersion');
+  } else if (product.compileSdkVersion !== 12 || product.compatibleSdkVersion !== 12) {
+    fail(`build-profile.json5: SDK 不是 API 12: compile=${product.compileSdkVersion}, compatible=${product.compatibleSdkVersion}`);
+  } else if (product.runtimeOS !== 'OpenHarmony') {
+    fail(`build-profile.json5: runtimeOS 应为 OpenHarmony，实际为 ${product.runtimeOS}`);
   } else {
-    pass(`build-profile.json5: compatibleSdkVersion=${product.compatibleSdkVersion}, runtimeOS=${product.runtimeOS}`);
+    pass(`build-profile.json5: compileSdkVersion=${product.compileSdkVersion}, compatibleSdkVersion=${product.compatibleSdkVersion}, runtimeOS=${product.runtimeOS}`);
   }
 } else {
   fail('build-profile.json5: 缺少 app.products');
@@ -789,7 +791,7 @@ for (const [label, ok] of settingsCueChecks) {
 // ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
-console.log('KidsFit HarmonyOS Static Check');
+console.log('KidsFit OpenHarmony Static Check');
 console.log('Harmony root:', ROOT);
 console.log('');
 for (const line of passes) {

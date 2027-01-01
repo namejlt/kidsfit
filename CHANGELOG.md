@@ -2,6 +2,26 @@
 
 本文件记录 KidsFit 面向用户的公开版本变化。日期均为本地项目日期。
 
+## [0.2.0-alpha.2] - 2027-01-01
+
+OpenHarmony 工程实测编译与未签名 HAP 预览，详见 [发布说明](docs/RELEASE-NOTES-v0.2.0-alpha.2.md)。Android APK 内容不变。
+
+### Added
+
+- 发布原生 OpenHarmony release 未签名 HAP：`782,868 bytes`，`versionName=0.2.0`、`versionCode=2000000`、API 12，设备类型 `default`/`tablet`。
+- 记录公开 OpenHarmony SDK `5.0.0.71` + hvigor `5.16.2` 的实际 `assembleHap` 构建日志级结果、SHA-256、ZIP/内容校验与未签名边界。
+
+### Changed
+
+- 将仓库内 `harmony/` 工程配置由 HarmonyOS 商业 SDK 形状改为公开 OpenHarmony 可编译配置，显式设置 `compileSdkVersion: 12` 并使用数字兼容版本。
+- 修复 `KidsFitStore.ets` 中受限 `throw` 的 ArkTS 编译错误；静态检查规则同步为 OpenHarmony `default` 设备类型与数字 SDK 版本。
+- README、构建指南和鸿蒙说明移除了“未编译、无 HAP”的过期表述，保留未签名、未安装、未设备验证以及未使用官方 DevEco/HarmonyOS NEXT 工具链的限制。
+
+### Known limitations
+
+- HAP 未签名（`hap-sign-tool verify-app` 失败），未在模拟器或真机安装运行；`hdc list targets` 为空。
+- Android APK 与 `alpha.1` 相同，仍为 Debug 证书；无 Android 真机验收。
+
 ## [0.2.0-alpha.1] - 2027-01-01
 
 体验升级与双端源码预览，详见 [发布说明](docs/RELEASE-NOTES-v0.2.0-alpha.1.md)。
